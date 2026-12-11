@@ -1,0 +1,89 @@
+{
+  "train": {
+    "n_tx": 3248921,
+    "n_laundering_tx": 2530,
+    "n_involved_accts": 3471,
+    "active_account_days": 1534411,
+    "attempts_by_typology": {
+      "BIPARTITE": 27,
+      "CYCLE": 36,
+      "FAN-IN": 23,
+      "FAN-OUT": 29,
+      "GATHER-SCATTER": 31,
+      "RANDOM": 24,
+      "SCATTER-GATHER": 25,
+      "STACK": 25
+    }
+  },
+  "val": {
+    "n_tx": 965524,
+    "n_laundering_tx": 1036,
+    "n_involved_accts": 1497,
+    "active_account_days": 450244,
+    "attempts_by_typology": {
+      "BIPARTITE": 7,
+      "CYCLE": 9,
+      "FAN-IN": 8,
+      "FAN-OUT": 10,
+      "GATHER-SCATTER": 4,
+      "RANDOM": 5,
+      "SCATTER-GATHER": 9,
+      "STACK": 12
+    }
+  },
+  "test": {
+    "n_tx": 863900,
+    "n_laundering_tx": 1611,
+    "n_involved_accts": 1940,
+    "active_account_days": 495630,
+    "attempts_by_typology": {
+      "BIPARTITE": 15,
+      "CYCLE": 9,
+      "FAN-IN": 9,
+      "FAN-OUT": 9,
+      "GATHER-SCATTER": 16,
+      "RANDOM": 12,
+      "SCATTER-GATHER": 10,
+      "STACK": 6
+    }
+  },
+  "test_tail_sep11_18": {
+    "n_tx": 1108,
+    "n_laundering_tx": 655
+  },
+  "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Brazil",
+    "Canada",
+    "China",
+    "Croatia",
+    "Crytpo",
+    "Cyprus",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "India",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Japan",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Mexico",
+    "Netherlands",
+    "Portugal",
+    "Russia",
+    "Saudi Arabia",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Switzerland",
+    "UK"
+  ]
+}
