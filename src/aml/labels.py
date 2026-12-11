@@ -1,5 +1,5 @@
 """Ground-truth tables. Evaluation code only: rule and feature SQL must never reference these
-(tx_label, pattern_tx, acct_launder_day). Enforced by tests/test_leakage_static.py.
+(tx_label, pattern_tx, acct_launder_day). To be enforced by tests/test_leakage_static.py (P1).
 """
 import re
 from pathlib import Path

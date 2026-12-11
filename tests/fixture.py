@@ -4,6 +4,9 @@ Planted (all labelled 1 and listed in the patterns file):
 - FAN-IN:      6 senders 004:FI1..FI6 -> 001:F1 on 2022-09-07
 - CYCLE:       002:C1 -> 002:C2 -> 002:C3 -> 002:C1 on 2022-09-08
 - STRUCTURING: 003:S1 sends 4 x $9,500 to 4 receivers on 2022-09-09
+- STACK:       6:P1 -> 6:P2 twice, IDENTICAL rows (same minute and amount) on 2022-09-10,
+               both listed -> exercises the duplicate-ordinal match
+Rows are written in shuffled (not time) order, like the real CSV.
 Also (labelled 0): a Rupee->USD pair, a Euro->USD pair, self-transfers,
 and bank 10 spelled both '010' and '0010' (same bank: AMLworld pads bank ids inconsistently;
 the accounts file stores them unpadded).
@@ -17,7 +20,7 @@ TRANS_HEADER = ["Timestamp", "From Bank", "Account", "To Bank", "Account", "Amou
 ACCT_HEADER = ["Bank Name", "Bank ID", "Account Number", "Entity ID", "Entity Name"]
 
 BANK_COUNTRY = {"001": "US", "002": "UK", "003": "India", "004": "Portugal", "005": "US",
-                "010": "Canada", "0010": "Canada", "020": "India"}
+                "006": "Spain", "010": "Canada", "0010": "Canada", "020": "India"}
 
 
 def _row(ts, fb, fa, tb, ta, amt, cur="US Dollar", fmt="ACH", label=0, amt_recv=None, cur_recv=None):
@@ -54,10 +57,11 @@ def build_rows():
              _row("2022/09/08 03:00", "002", "C3", "002", "C1", 4800.0, label=1)]
     struct = [_row(f"2022/09/09 {10 + i:02d}:00", "003", "S1", "020", f"B{i}", 9500.0, fmt="Cash", label=1)
               for i in range(4)]
-    rows += fan_in + cycle + struct
-    rows.sort(key=lambda r: r[0])
+    dup = [_row("2022/09/10 08:00", "006", "P1", "006", "P2", 1234.56, label=1) for _ in range(2)]
+    rows += fan_in + cycle + struct + dup
+    rng.shuffle(rows)
     attempts = [("FAN-IN", "Max 6-degree Fan-In", fan_in), ("CYCLE", "Max 3 hops", cycle),
-                ("STRUCTURING", "Max 4 payments", struct)]
+                ("STRUCTURING", "Max 4 payments", struct), ("STACK", "Max 2 hops", dup)]
     return rows, attempts
 
 

@@ -26,8 +26,16 @@ All transaction data in this project is **synthetic**. No real customer data is 
 
 ## Sanctions lists (phase P3)
 
-- **OFAC Specially Designated Nationals (SDN) list,** US Treasury. US government work, public. It is fetched by `scripts/fetch_lists.py`, and the fetch date and sha256 are recorded. It is not committed.
-- **UN Security Council Consolidated List,** public XML at https://scsanctions.un.org/resources/xml/en/consolidated.xml. It is fetched by script and not committed.
+- **OFAC Specially Designated Nationals (SDN) list,** US Treasury.
+  - Page: https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists
+  - Terms: a work of the US government, which is not subject to copyright in the US (17 U.S.C. § 105). It is published for public use.
+  - It is fetched by `scripts/fetch_lists.py`, and the fetch date and sha256 are recorded. It is not committed.
+- **UN Security Council Consolidated List.**
+  - Page: https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list
+  - XML: https://scsanctions.un.org/resources/xml/en/consolidated.xml
+  - Terms: published by the UN for public use, under the UN website terms of use (https://www.un.org/en/about-us/terms-of-use).
+  - It is fetched by script and not committed. Only names and entity references are used.
+- **Use:** list names are screened only against synthetic test names, never against real private individuals.
 
 ## Indian name tokens (screening false-positive test)
 

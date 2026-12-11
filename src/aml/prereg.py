@@ -28,12 +28,12 @@ CYCLE_MAX_LEN = 4                # R6 max hops
 BIPARTITE_HUB_CAP = 50           # R7 receivers with more senders than this are ignored (hubs)
 # R5: FATF lists after the Oct 2026 plenary intersected with the dataset's 33 bank countries -> empty.
 HIGH_RISK_COUNTRIES: tuple[str, ...] = ()
-VIRTUAL_ASSET_BANK_COUNTRY = "Crytpo"  # dataset's own spelling; R5 treats it as a virtual-asset counterparty
 
-# Score thresholds, ordered strict -> loose; the loosest is the SQL floor. Tuning may also switch a rule off.
+# Score thresholds, ordered strict -> loose; the loosest is the SQL floor. A rule fires when score >= threshold.
+# Tuning may also switch a rule off.
 RULE_GRIDS: dict[str, tuple[float, ...]] = {
-    "R1": (6, 5, 4, 3, 2),                                              # near-threshold payments in window
-    "R2": (5, 4, 3, 2, 1),                                              # in->out pass-through pairs on day
+    "R1": (8, 7, 6, 5, 4, 3, 2),                                              # near-threshold payments in window
+    "R2": (8, 6, 5, 4, 3, 2, 1),                                              # in->out pass-through pairs on day
     "R3": (50, 30, 20, 15, 10, 8, 6, 5, 4, 3),                          # distinct senders in window
     "R4": (50, 30, 20, 15, 10, 8, 6, 5, 4, 3),                          # distinct receivers in window
     "R5": (10_000_000, 5_000_000, 1_000_000, 500_000, 100_000, 50_000, 10_000),  # risky USD on day
@@ -55,6 +55,12 @@ INDIAN_NAMES_N = 10_000
 SCREEN_MAX_ALERT_RATE = 0.02
 SCREEN_WEIGHT_STEP = 0.1
 SCREEN_THRESHOLDS = tuple(round(0.80 + 0.01 * i, 2) for i in range(19))  # 0.80 .. 0.98
+INDIAN_FORM_COUNTS = {"given_surname": 7000, "given_given2_surname": 2000, "initial_surname": 1000}
+HONORIFICS = frozenset({"mr", "mrs", "ms", "miss", "dr", "shri", "smt", "sri"})
+CONNECTORS = frozenset({"bin", "ibn", "bint", "binti", "ould", "al", "el"})
+# Transliteration: one variant per name, from the FIRST rule whose source substring occurs (all occurrences replaced).
+TRANSLIT_RULES = (("mohammed", "muhammad"), ("muhammad", "mohammed"), ("mohamad", "muhammad"),
+                  ("ou", "u"), ("ee", "i"), ("ph", "f"), ("kh", "k"), ("q", "k"), ("w", "v"))
 
 # ---- Targets (hit/miss reported against these; misses reported as misses)
 TARGETS = {

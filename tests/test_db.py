@@ -30,9 +30,13 @@ def test_tx_has_no_label_column(fixture_con):
     assert "is_laundering" not in cols
 
 
-def test_tx_ids_follow_csv_order(fixture_con):
-    first = fixture_con.sql("select ts from tx order by tx_id limit 1").fetchone()[0]
-    assert str(first).startswith("2022-09-01")
+def test_tx_ids_follow_csv_order(fixture_con, fixture_dir):
+    import csv
+    with open(fixture_dir / "HI-Small_Trans.csv", newline="") as f:
+        csv_rows = list(csv.reader(f))[1:]
+    got = fixture_con.sql("select strftime(ts, '%Y/%m/%d %H:%M'), from_acct, to_acct from tx order by tx_id").fetchall()
+    assert [tuple(r) for r in got] == [(r[0], r[2], r[4]) for r in csv_rows]
+    assert [r[0] for r in csv_rows] != sorted(r[0] for r in csv_rows)  # fixture is not time-sorted
 
 
 def test_accounts_country_parsed(fixture_con):
