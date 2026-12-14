@@ -39,7 +39,7 @@ def build_rows():
             rows.append(_row(f"2022/09/{day:02d} {rng.randrange(24):02d}:{rng.randrange(60):02d}",
                              fb, fa, tb, ta, rng.uniform(100, 5000), fmt=rng.choice(fmts)))
     # cross-currency pairs (paid in X, received in USD) -> implied FX
-    rows.append(_row("2022/09/02 10:00", "020", "B1", "020", "B2", 83000.0, cur="Indian Rupee",
+    rows.append(_row("2022/09/02 10:00", "020", "B1", "020", "B2", 83000.0, cur="Rupee",
                      amt_recv=1000.0, cur_recv="US Dollar"))
     rows.append(_row("2022/09/02 11:00", "020", "B3", "020", "B4", 1000.0, cur="Euro",
                      amt_recv=1100.0, cur_recv="US Dollar"))
