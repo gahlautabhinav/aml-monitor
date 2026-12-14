@@ -11,39 +11,40 @@
     "R1": 4,
     "R2": 3,
     "R3": 8,
-    "R4": 10,
+    "R4": null,
     "R5": null,
     "R6": 10000,
     "R7": null
   },
   "rules_switched_off": [
+    "R4",
     "R5",
     "R7"
   ],
   "account_metrics": {
-    "alerts": 2109,
-    "tp": 94,
-    "precision": 0.044570886676149835,
-    "recall": 0.06279225116900468,
-    "alerts_per_1k": 4.684126829008271,
+    "alerts": 2232,
+    "tp": 85,
+    "precision": 0.03808243727598566,
+    "recall": 0.05678022712090848,
+    "alerts_per_1k": 4.957312035251997,
     "n_involved": 1497
   },
   "alerts_by_rule": {
     "R1": 158,
-    "R2": 780,
-    "R3": 761,
-    "R4": 430,
+    "R2": 782,
+    "R3": 1289,
+    "R4": 0,
     "R5": 0,
-    "R6": 11,
+    "R6": 14,
     "R7": 0
   },
   "alerts_by_rule_only": {
-    "R1": 137,
-    "R2": 767,
-    "R3": 756,
-    "R4": 408,
+    "R1": 154,
+    "R2": 771,
+    "R3": 1282,
+    "R4": 0,
     "R5": 0,
-    "R6": 11,
+    "R6": 14,
     "R7": 0
   },
   "typology_recall": [
@@ -62,14 +63,14 @@
     {
       "typology": "FAN-IN",
       "attempts": 8,
-      "caught": 2,
-      "recall": 0.25
+      "caught": 0,
+      "recall": 0.0
     },
     {
       "typology": "FAN-OUT",
       "attempts": 10,
-      "caught": 3,
-      "recall": 0.3
+      "caught": 4,
+      "recall": 0.4
     },
     {
       "typology": "GATHER-SCATTER",
@@ -92,25 +93,25 @@
     {
       "typology": "STACK",
       "attempts": 12,
-      "caught": 3,
-      "recall": 0.25
+      "caught": 1,
+      "recall": 0.08333333333333333
     },
     {
       "typology": "ALL",
       "attempts": 64,
-      "caught": 14,
-      "recall": 0.21875
+      "caught": 11,
+      "recall": 0.171875
     }
   ],
   "txn_metrics": {
-    "precision": 0.003668448614444687,
-    "recall": 0.25965250965250963,
-    "f1": 0.007234683448980689
+    "precision": 0.008347440312883078,
+    "recall": 0.13803088803088803,
+    "f1": 0.015742830406781528
   },
   "r5_geography": {
     "high_risk_countries": [],
-    "tx_to_listed_countries": 0,
-    "alerts_with_geography_evidence": 0
+    "geography_only_tx_in_split": 0,
+    "alerts_needing_geography": 0
   },
   "budget_curve": [
     {
@@ -118,17 +119,17 @@
       "thresholds": {
         "R1": 4,
         "R2": 6,
-        "R3": 20,
+        "R3": 30,
         "R4": null,
         "R5": null,
-        "R6": 1000000,
+        "R6": 10000,
         "R7": null
       },
-      "alerts": 446,
-      "tp": 28,
-      "precision": 0.06278026905829596,
-      "recall": 0.018704074816299265,
-      "alerts_per_1k": 0.990573999875623,
+      "alerts": 447,
+      "tp": 35,
+      "precision": 0.07829977628635347,
+      "recall": 0.02338009352037408,
+      "alerts_per_1k": 0.9927950178125639,
       "n_involved": 1497
     },
     {
@@ -136,17 +137,17 @@
       "thresholds": {
         "R1": 4,
         "R2": 4,
-        "R3": 20,
+        "R3": 30,
         "R4": null,
         "R5": null,
         "R6": 10000,
         "R7": null
       },
-      "alerts": 853,
-      "tp": 38,
-      "precision": 0.044548651817116064,
-      "recall": 0.025384101536406144,
-      "alerts_per_1k": 1.8945283002105524,
+      "alerts": 843,
+      "tp": 36,
+      "precision": 0.042704626334519574,
+      "recall": 0.02404809619238477,
+      "alerts_per_1k": 1.872318120841144,
       "n_involved": 1497
     },
     {
@@ -155,16 +156,16 @@
         "R1": 4,
         "R2": 3,
         "R3": 8,
-        "R4": 10,
+        "R4": null,
         "R5": null,
         "R6": 10000,
         "R7": null
       },
-      "alerts": 2109,
-      "tp": 94,
-      "precision": 0.044570886676149835,
-      "recall": 0.06279225116900468,
-      "alerts_per_1k": 4.684126829008271,
+      "alerts": 2232,
+      "tp": 85,
+      "precision": 0.03808243727598566,
+      "recall": 0.05678022712090848,
+      "alerts_per_1k": 4.957312035251997,
       "n_involved": 1497
     },
     {
@@ -172,17 +173,17 @@
       "thresholds": {
         "R1": 3,
         "R2": 3,
-        "R3": 15,
+        "R3": 20,
         "R4": null,
         "R5": null,
         "R6": 10000,
         "R7": null
       },
-      "alerts": 4438,
-      "tp": 61,
-      "precision": 0.013744930148715638,
-      "recall": 0.04074816299265197,
-      "alerts_per_1k": 9.85687760414353,
+      "alerts": 4478,
+      "tp": 56,
+      "precision": 0.012505582849486378,
+      "recall": 0.03740814963259853,
+      "alerts_per_1k": 9.945718321621165,
       "n_involved": 1497
     },
     {
@@ -190,17 +191,17 @@
       "thresholds": {
         "R1": 3,
         "R2": 2,
-        "R3": 5,
-        "R4": null,
+        "R3": 6,
+        "R4": 10,
         "R5": null,
         "R6": 10000,
         "R7": null
       },
-      "alerts": 8692,
-      "tp": 151,
-      "precision": 0.01737229636447308,
-      "recall": 0.1008684034736139,
-      "alerts_per_1k": 19.305087907889945,
+      "alerts": 8898,
+      "tp": 146,
+      "precision": 0.01640818161384581,
+      "recall": 0.09752839011356046,
+      "alerts_per_1k": 19.762617602899763,
       "n_involved": 1497
     }
   ]

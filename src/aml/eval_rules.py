@@ -1,6 +1,8 @@
 """Rule library on VALIDATION: tuning at the budget, per-rule tuning curves, budget curve.
 
-Never reads the test split (test is evaluated once, in P2's aml.compare).
+Never reads test-split labels or metrics: hits, labels and patterns are filtered to the requested
+split in SQL (test is evaluated once, in P2's aml.compare). rule_hits is rebuilt on every run
+(rules are fixed SQL with no fitting, so they are computed for all days).
 Outputs: results/rules_val.json, results/rule_curves_val.csv, figures/rule_tuning_curves.png.
 Run: .venv/Scripts/python -m aml.eval_rules
 """
@@ -19,12 +21,10 @@ def split_days(con, split: str) -> list:
     return [r[0] for r in con.execute("SELECT day FROM days WHERE split = ? ORDER BY 1", [split]).fetchall()]
 
 
-def ensure_rule_hits(con) -> None:
-    have = {r[0] for r in con.sql("SELECT table_name FROM information_schema.tables").fetchall()}
-    if "fx" not in have:
-        fx.build_fx(con)
-    if "rule_hits" not in have:
-        rules.run_rules(con)
+def rebuild_rule_hits(con) -> None:
+    """Always rebuild, so results never come from a stale or partial rule_hits table."""
+    fx.build_fx(con)
+    rules.run_rules(con)
 
 
 def load_split(con, split: str):
@@ -59,16 +59,26 @@ def rule_curves(hits, launder, days, active) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def r5_geography(con, days, alerts, hits) -> dict:
-    """R5's FATF-geography component, reported on its own (documented stub: empty list for HI-Small)."""
-    geo = {r[0] for r in con.execute("""
-        SELECT t.tx_id FROM tx t JOIN accounts a ON a.acct = t.dst
-        WHERE t.day BETWEEN ? AND ? AND list_contains(CAST(? AS VARCHAR[]), a.country)""",
-                                     [days[0], days[-1], list(prereg.HIGH_RISK_COUNTRIES)]).fetchall()}
-    r5 = hits[hits["rule_id"] == "R5"].merge(alerts[["acct", "day"]], on=["acct", "day"])
-    n_alerts = int(sum(bool(geo & set(ev)) for ev in r5["evidence"]))
-    return {"high_risk_countries": list(prereg.HIGH_RISK_COUNTRIES), "tx_to_listed_countries": len(geo),
-            "alerts_with_geography_evidence": n_alerts}
+def r5_geography(con, days, alerts, hits, r5_threshold) -> dict:
+    """R5's FATF-geography component on its own (documented stub: empty list for HI-Small).
+
+    Counts kept alerts where R5 fired AND would not have fired without geography-only transactions
+    (listed-country counterparty, not Bitcoin, same currency).
+    """
+    hr = list(prereg.HIGH_RISK_COUNTRIES)
+    geo = dict(con.execute("""
+        SELECT t.tx_id, t.usd_paid FROM tx_usd t JOIN accounts a ON a.acct = t.dst
+        WHERE t.day BETWEEN ? AND ? AND list_contains(CAST(? AS VARCHAR[]), a.country)
+          AND t.fmt <> 'Bitcoin' AND t.cur_paid = t.cur_recv""", [days[0], days[-1], hr]).fetchall())
+    r5 = hits[hits["rule_id"] == "R5"].merge(alerts[["acct", "day", "rules"]], on=["acct", "day"])
+    r5 = r5[r5["rules"].apply(lambda rs: "R5" in rs)]
+    needed = 0
+    if len(r5) and r5_threshold is not None:
+        for score, ev in zip(r5["score"], r5["evidence"]):
+            geo_usd = sum(geo.get(int(t), 0.0) for t in ev)
+            needed += bool(geo_usd) and (score - geo_usd) < r5_threshold
+    return {"high_risk_countries": hr, "geography_only_tx_in_split": len(geo),
+            "alerts_needing_geography": int(needed)}
 
 
 def plot_curves(curves: pd.DataFrame, budget_rows: list, tuned: dict, path) -> None:
@@ -135,7 +145,7 @@ def main(split: str = "val") -> dict:
     if split == "test":
         raise ValueError("P1 never reads the test split; the single test run is aml.compare (P2)")
     con = db.connect()
-    ensure_rule_hits(con)
+    rebuild_rule_hits(con)
     days, hits, launder, active = load_split(con, split)
 
     budget_rows, tuned = [], None
@@ -148,8 +158,9 @@ def main(split: str = "val") -> dict:
 
     alerts = rules.select_alerts(hits, tuned, W)
     head = metrics.account_metrics(alerts, launder, days, active, W)
-    pad = labels.pattern_acct_days(con)
-    typ = metrics.typology_recall(alerts, pad, labels.attempt_split(con), split, days, W)
+    pad = labels.pattern_acct_days(con, split)
+    split_of = {a: s for a, s in labels.attempt_split(con).items() if s == split}
+    typ = metrics.typology_recall(alerts, pad, split_of, split, days, W)
     lab = con.execute("""SELECT l.tx_id, l.is_laundering FROM tx_label l JOIN tx USING (tx_id)
                          WHERE tx.day BETWEEN ? AND ?""", [days[0], days[-1]]).df().set_index("tx_id")["is_laundering"]
     flagged = {t for ev in alerts["evidence"] for t in ev}
@@ -169,7 +180,7 @@ def main(split: str = "val") -> dict:
         "account_metrics": head, "alerts_by_rule": per_rule, "alerts_by_rule_only": only,
         "typology_recall": typ.to_dict(orient="records"),
         "txn_metrics": metrics.txn_metrics(flagged, lab),
-        "r5_geography": r5_geography(con, days, alerts, hits),
+        "r5_geography": r5_geography(con, days, alerts, hits, tuned["R5"]),
         "budget_curve": budget_rows,
     }
     (config.RESULTS_DIR / f"rules_{split}.json").write_text(json.dumps(out, indent=2, default=_jsonable))

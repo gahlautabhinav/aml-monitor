@@ -62,13 +62,16 @@ def build_involvement(con) -> None:
             SELECT t.dst, t.day FROM tx t JOIN tx_label l USING (tx_id) WHERE l.is_laundering)""")
 
 
-def pattern_acct_days(con) -> pd.DataFrame:
-    return con.sql("""
+def pattern_acct_days(con, split: str | None = None) -> pd.DataFrame:
+    """Both ends of every pattern transaction; with `split`, only pattern rows dated in that split."""
+    where = "WHERE t.day IN (SELECT day FROM days WHERE split = $split)" if split else ""
+    params = {"split": split} if split else {}
+    return con.execute(f"""
         SELECT DISTINCT attempt_id, typology, acct, day FROM (
-            SELECT p.attempt_id, p.typology, t.src AS acct, t.day FROM pattern_tx p JOIN tx t USING (tx_id)
+            SELECT p.attempt_id, p.typology, t.src AS acct, t.day FROM pattern_tx p JOIN tx t USING (tx_id) {where}
             UNION ALL
-            SELECT p.attempt_id, p.typology, t.dst, t.day FROM pattern_tx p JOIN tx t USING (tx_id))
-        ORDER BY attempt_id, acct, day""").df()
+            SELECT p.attempt_id, p.typology, t.dst, t.day FROM pattern_tx p JOIN tx t USING (tx_id) {where})
+        ORDER BY attempt_id, acct, day""", params).df()
 
 
 def attempt_split(con) -> dict[int, str]:

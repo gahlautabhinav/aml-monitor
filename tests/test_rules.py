@@ -37,6 +37,30 @@ def test_r2_pass_through(hits):
     assert _hit(hits, "R2", "2:C2", "2022-09-08").score >= 1
 
 
+def test_r4_fan_out(hits):
+    assert _hit(hits, "R4", "3:S1", "2022-09-09").score == 4
+
+
+def test_window_rules_score_every_day_in_window(hits):
+    # literal PREREGISTRATION 4: the Sep 7 fan-in is still inside the window ending Sep 9
+    for d in ("2022-09-08", "2022-09-09"):
+        assert _hit(hits, "R3", "1:F1", d).score == 6
+    assert _hit(hits, "R3", "1:F1", "2022-09-10") is None
+    assert _hit(hits, "R6", "2:C1", "2022-09-10").score == 4800.0
+
+
+def test_r5_bitcoin_and_cross_currency(hits):
+    assert _hit(hits, "R5", "8:K1", "2022-09-10").score == pytest.approx(20000.0)
+    assert _hit(hits, "R5", "20:B5", "2022-09-03").score == pytest.approx(20000.0)
+    assert _hit(hits, "R5", "20:B1", "2022-09-02") is None  # $1,000 cross-currency, below the floor
+
+
+def test_r7_bipartite_and_hub_cap(hits):
+    for s in ("7:BP1", "7:BP2", "7:BP3"):
+        assert _hit(hits, "R7", s, "2022-09-09").score == 2
+    assert _hit(hits, "R7", "9:H0", "2022-09-09") is None
+
+
 def test_self_transfer_ignored(hits, fixture_con):
     self_ids = {r[0] for r in fixture_con.sql("select tx_id from tx where src = dst").fetchall()}
     assert self_ids

@@ -1,8 +1,10 @@
 """Rule library runner, alert selection and suppression.
 
 Each rule in sql/rules/ returns (acct, day, rule_id, score, evidence) at its loosest pre-registered
-threshold. Tuning later filters `score >= threshold`. Parameters come from prereg as DuckDB $named
-params. Rules read tx_usd and accounts only.
+threshold, for every day in `days` (window rules score the W days ending d; R2 and R5 are per-day by
+definition). Tuning later filters `score >= threshold`. Parameters come from prereg as DuckDB $named
+params. Rules read tx_usd, accounts and days only. Rules have no fitted parameters, so they run on every
+day; evaluation code decides which split's hits it reads.
 """
 import re
 from pathlib import Path
@@ -42,7 +44,7 @@ def _run(con, sql: str, values: dict) -> None:
 
 def _run_r6(con, sql: str, values: dict) -> None:
     assert prereg.CYCLE_MAX_LEN == 4, "r6_cycle.sql enumerates lengths 2..4 explicitly"
-    days = [r[0] for r in con.sql("SELECT DISTINCT day FROM tx ORDER BY 1").fetchall()]
+    days = [r[0] for r in con.sql("SELECT day FROM days ORDER BY 1").fetchall()]
     for d in days:
         con.execute("""
             CREATE OR REPLACE TEMP TABLE w6 AS
