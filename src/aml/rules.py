@@ -85,18 +85,23 @@ def suppress(df: pd.DataFrame, w: int) -> pd.DataFrame:
     return df[keep].reset_index(drop=True)
 
 
-def select_alerts(hits: pd.DataFrame, thresholds: dict, w: int, evidence: bool = True) -> pd.DataFrame:
-    """Threshold each rule (None = off), dedupe to one alert per (acct, day), then suppress."""
+def select_alerts(hits: pd.DataFrame, thresholds: dict, w: int, detail: bool = True) -> pd.DataFrame:
+    """Threshold each rule (None = off), dedupe to one alert per (acct, day), then suppress.
+
+    detail=True returns acct, day, rules (sorted rule ids), evidence (sorted tx ids);
+    detail=False returns acct, day only (fast path for tuning).
+    """
     on = {r: t for r, t in thresholds.items() if t is not None}
-    cols = ["acct", "day", "rules"] + (["evidence"] if evidence else [])
+    cols = ["acct", "day"] + (["rules", "evidence"] if detail else [])
     if not on or hits.empty:
         return pd.DataFrame(columns=cols)
     thr = hits["rule_id"].map(on)
     h = hits[thr.notna() & (hits["score"] >= thr)]
     if h.empty:
         return pd.DataFrame(columns=cols)
+    if not detail:
+        return suppress(h[["acct", "day"]].drop_duplicates(), w)[cols]
     g = h.groupby(["acct", "day"], sort=False)
     out = g["rule_id"].agg(lambda s: sorted(set(s))).rename("rules").to_frame()
-    if evidence:
-        out["evidence"] = g["evidence"].agg(lambda s: sorted({int(x) for ev in s for x in ev}))
+    out["evidence"] = g["evidence"].agg(lambda s: sorted({int(x) for ev in s for x in ev}))
     return suppress(out.reset_index(), w)[cols]
