@@ -106,3 +106,13 @@ def test_select_rule_off_and_threshold():
     assert out.empty
     out = rules.select_alerts(hits, {"R3": 4, "R4": None}, w=3)
     assert list(out.acct) == ["x"]
+
+
+def test_window_parameter_for_sensitivity(fixture_con):
+    from aml import rules
+    rules.run_rules(fixture_con, ("R3", "R6"), w=7, table="rule_hits_w7")
+    h = fixture_con.sql("SELECT rule_id, acct, day, score FROM rule_hits_w7").df()
+    r3 = h[(h.rule_id == "R3") & (h.acct == "1:F1")]
+    assert len(r3) == 7 and set(r3.score) == {6.0}  # Sep 7 fan-in visible on Sep 7..13
+    assert (h.rule_id == "R6").any()
+    fixture_con.execute("DROP TABLE rule_hits_w7")

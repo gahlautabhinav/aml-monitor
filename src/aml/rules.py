@@ -22,9 +22,9 @@ _PARAM = re.compile(r"\$([a-z_]+)")
 _COMMENT = re.compile(r"--[^\n]*")
 
 
-def _params(rule_id: str) -> dict:
+def _params(rule_id: str, w: int = prereg.W_DAYS) -> dict:
     return {
-        "w": prereg.W_DAYS,
+        "w": w,
         "floor": float(min(prereg.RULE_GRIDS[rule_id])),
         "lo": prereg.STRUCT_USD * (1 - prereg.STRUCT_BAND),
         "hi": prereg.STRUCT_USD,
@@ -36,13 +36,13 @@ def _params(rule_id: str) -> dict:
     }
 
 
-def _run(con, sql: str, values: dict) -> None:
+def _run(con, sql: str, values: dict, table: str = "rule_hits") -> None:
     sql = _COMMENT.sub("", sql)
     used = dict.fromkeys(_PARAM.findall(sql))
-    con.execute("INSERT INTO rule_hits " + sql, {k: values[k] for k in used})
+    con.execute(f"INSERT INTO {table} " + sql, {k: values[k] for k in used})
 
 
-def _run_r6(con, sql: str, values: dict) -> None:
+def _run_r6(con, sql: str, values: dict, table: str = "rule_hits") -> None:
     assert prereg.CYCLE_MAX_LEN == 4, "r6_cycle.sql enumerates lengths 2..4 explicitly"
     days = [r[0] for r in con.sql("SELECT day FROM days ORDER BY 1").fetchall()]
     for d in days:
@@ -50,23 +50,24 @@ def _run_r6(con, sql: str, values: dict) -> None:
             CREATE OR REPLACE TEMP TABLE w6 AS
             SELECT tx_id, src, dst, ts, day, usd_paid FROM tx_usd
             WHERE src <> dst AND day BETWEEN CAST(? AS DATE) - CAST(? AS INTEGER) AND CAST(? AS DATE)""",
-                    [d, prereg.W_DAYS - 1, d])
+                    [d, values["w"] - 1, d])
         while True:  # prune edges that cannot lie on a cycle inside this window
             before = con.sql("SELECT count(*) FROM w6").fetchone()[0]
             con.execute("""
                 DELETE FROM w6 WHERE src NOT IN (SELECT dst FROM w6) OR dst NOT IN (SELECT src FROM w6)""")
             if con.sql("SELECT count(*) FROM w6").fetchone()[0] == before:
                 break
-        _run(con, sql, {**values, "d": d})
+        _run(con, sql, {**values, "d": d}, table)
     con.execute("DROP TABLE IF EXISTS w6")
 
 
-def run_rules(con, rule_ids=RULE_IDS) -> None:
-    con.execute("""CREATE OR REPLACE TABLE rule_hits
+def run_rules(con, rule_ids=RULE_IDS, w: int = prereg.W_DAYS, table: str = "rule_hits") -> None:
+    """w != W_DAYS only for the v1.1 sensitivity row (R2/R5 are per-day and ignore w)."""
+    con.execute(f"""CREATE OR REPLACE TABLE {table}
                    (acct VARCHAR, day DATE, rule_id VARCHAR, score DOUBLE, evidence BIGINT[])""")
     for rid in rule_ids:
         sql = (SQL_DIR / FILES[rid]).read_text()
-        (_run_r6 if rid == "R6" else _run)(con, sql, _params(rid))
+        (_run_r6 if rid == "R6" else _run)(con, sql, _params(rid, w), table)
 
 
 def suppress(df: pd.DataFrame, w: int) -> pd.DataFrame:
