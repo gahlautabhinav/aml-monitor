@@ -70,3 +70,8 @@ TARGETS = {
     "T4_indian_alert_rate": 0.02,  # screening, test half of synthetic Indian names, namesakes included
 }
 # T5 (model B transaction-level F1): report only, no target.
+
+# ==== v1.1 addendum (PREREGISTRATION_v1.1.md), frozen at tag prereg-v1.1 =========================
+FEATURE_WINDOWS = (1, 3, 7)          # model A account-day feature windows, days ending d
+SENSITIVITY_RULE_WINDOW = 7          # untargeted sensitivity row: R1/R3/R4/R6/R7 window, days
+SENSITIVITY_RULES = ("R1", "R3", "R4", "R6", "R7")
