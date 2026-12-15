@@ -1,0 +1,139 @@
+{
+  "note": "synthetic data (IBM AMLworld HI-Small); validation only",
+  "model_a": {
+    "params": {
+      "objective": "binary",
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 100,
+      "verbose": -1,
+      "num_leaves": 63,
+      "learning_rate": 0.03,
+      "n_estimators": 800
+    },
+    "tried": [
+      {
+        "config": 0,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.2364585732090323,
+        "selected": false
+      },
+      {
+        "config": 1,
+        "num_leaves": 15,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.243203552127804,
+        "selected": false
+      },
+      {
+        "config": 2,
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.24779880468633372,
+        "selected": false
+      },
+      {
+        "config": 3,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.25740336180925577,
+        "selected": false
+      },
+      {
+        "config": 4,
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.2542051664538098,
+        "selected": false
+      },
+      {
+        "config": 5,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.2623154573456454,
+        "selected": true
+      }
+    ],
+    "train_rows": 140757,
+    "train_pos": 4003,
+    "val_rows": 449978,
+    "val_pos": 1629
+  },
+  "model_b": {
+    "params": {
+      "objective": "binary",
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 100,
+      "verbose": -1,
+      "num_leaves": 63,
+      "learning_rate": 0.03,
+      "n_estimators": 800
+    },
+    "tried": [
+      {
+        "config": 0,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.3251518828163611,
+        "selected": false
+      },
+      {
+        "config": 1,
+        "num_leaves": 15,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.39132317454056503,
+        "selected": false
+      },
+      {
+        "config": 2,
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.3628458615312888,
+        "selected": false
+      },
+      {
+        "config": 3,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.3956329130876786,
+        "selected": false
+      },
+      {
+        "config": 4,
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "n_estimators": 400,
+        "val_pr_auc": 0.37801351204920575,
+        "selected": false
+      },
+      {
+        "config": 5,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "n_estimators": 800,
+        "val_pr_auc": 0.40821094385436496,
+        "selected": true
+      }
+    ],
+    "train_rows": 327169,
+    "train_pos": 2530,
+    "val_rows": 965524,
+    "val_pos": 1036,
+    "txn_threshold": 0.6841014224832227,
+    "val_f1_at_threshold": 0.4427952999381571
+  }
+}
