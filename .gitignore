@@ -19,3 +19,4 @@ docs/specs/
 .claude/
 graphify-out/
 .codegraph/
+/kaggle_out/

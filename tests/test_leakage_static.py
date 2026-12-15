@@ -12,6 +12,6 @@ def test_leakage_static():
     assert offenders == []
 
 
-def test_rule_python_never_reads_labels():
-    src = (SQL.parent / "src" / "aml" / "rules.py").read_text()
-    assert not LABEL_TABLES.search(src)
+def test_rule_and_feature_python_never_reads_labels():
+    for name in ("rules.py", "features.py"):  # features.py holds the feat_txn view SQL
+        assert not LABEL_TABLES.search((SQL.parent / "src" / "aml" / name).read_text()), name
