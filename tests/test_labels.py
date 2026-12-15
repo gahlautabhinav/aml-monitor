@@ -34,6 +34,11 @@ def test_attempt_split_first_day(fixture_con):
     assert by_typ == {"FAN-IN": "val", "CYCLE": "val", "STRUCTURING": "test", "STACK": "test"}
 
 
+def test_attempt_split_filtered(fixture_con):
+    assert set(labels.attempt_split(fixture_con, "test").values()) == {"test"}
+    assert len(labels.attempt_split(fixture_con, "val")) == 2
+
+
 def test_pattern_acct_days_both_ends(fixture_con):
     df = labels.pattern_acct_days(fixture_con)
     fan = df[df.typology == "FAN-IN"]

@@ -48,6 +48,9 @@ def build_rows():
                      amt_recv=1000.0, cur_recv="US Dollar"))
     rows.append(_row("2022/09/02 11:00", "020", "B3", "020", "B4", 1000.0, cur="Euro",
                      amt_recv=1100.0, cur_recv="US Dollar"))
+    # val-day Rupee pair at a DIFFERENT rate: must not move the (train-only) Rupee rate
+    rows.append(_row("2022/09/07 10:00", "020", "B7", "020", "B8", 83000.0, cur="Rupee",
+                     amt_recv=5000.0, cur_recv="US Dollar"))
     rows.append(_row("2022/09/03 10:00", "020", "B5", "020", "B6", 1.0, cur="Bitcoin",
                      amt_recv=20000.0, cur_recv="US Dollar", fmt="Bitcoin"))
     rows.append(_row("2022/09/10 10:00", "008", "K1", "008", "K2", 1.0, cur="Bitcoin", fmt="Bitcoin"))

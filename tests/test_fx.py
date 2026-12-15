@@ -14,13 +14,14 @@ def test_usd_is_one(fixture_con):
 
 def test_fixture_rupee_rate(fixture_con):
     fx.build_fx(fixture_con)
+    # a val-day Rupee pair at 5000/83000 exists in the fixture; train-only FX ignores it
     assert _rate(fixture_con, "Rupee") == pytest.approx(1000.0 / 83000.0, abs=1e-9)
     assert _rate(fixture_con, "Euro") == pytest.approx(1.1, abs=1e-9)
 
 
 def test_tx_usd_amounts(fixture_con):
     fx.build_fx(fixture_con)
-    usd = fixture_con.sql("select usd_paid, usd_recv from tx_usd where cur_paid = 'Rupee'").fetchone()
+    usd = fixture_con.sql("select usd_paid, usd_recv from tx_usd where cur_paid = 'Rupee' and day = date '2022-09-02'").fetchone()
     assert usd == pytest.approx((1000.0, 1000.0))
 
 

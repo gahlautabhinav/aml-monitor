@@ -74,11 +74,13 @@ def pattern_acct_days(con, split: str | None = None) -> pd.DataFrame:
         ORDER BY attempt_id, acct, day""", params).df()
 
 
-def attempt_split(con) -> dict[int, str]:
-    rows = con.sql("""
+def attempt_split(con, split: str | None = None) -> dict[int, str]:
+    """attempt_id -> split of its first transaction's day; with `split`, only that split's attempts."""
+    where = "WHERE d.split = $split" if split else ""
+    rows = con.execute(f"""
         SELECT a.attempt_id, d.split FROM (
             SELECT p.attempt_id, min(t.day) AS first_day FROM pattern_tx p JOIN tx t USING (tx_id) GROUP BY 1) a
-        JOIN days d ON d.day = a.first_day""").fetchall()
+        JOIN days d ON d.day = a.first_day {where}""", {"split": split} if split else {}).fetchall()
     return dict(rows)
 
 

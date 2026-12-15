@@ -159,7 +159,7 @@ def main(split: str = "val") -> dict:
     alerts = rules.select_alerts(hits, tuned, W)
     head = metrics.account_metrics(alerts, launder, days, active, W)
     pad = labels.pattern_acct_days(con, split)
-    split_of = {a: s for a, s in labels.attempt_split(con).items() if s == split}
+    split_of = labels.attempt_split(con, split)
     typ = metrics.typology_recall(alerts, pad, split_of, split, days, W)
     lab = con.execute("""SELECT l.tx_id, l.is_laundering FROM tx_label l JOIN tx USING (tx_id)
                          WHERE tx.day BETWEEN ? AND ?""", [days[0], days[-1]]).df().set_index("tx_id")["is_laundering"]
