@@ -55,8 +55,10 @@ for line in (repo / "checksums.sha256").read_text().split("\n"):
     print("sha256 ok", name, flush=True)
 
 committed = {p: json.loads((repo / "results" / p).read_text()) for p in ("rules_val.json", "models_val.json")}
-env = {**os.environ, "AML_COMMIT": COMMIT}
+env = {**os.environ, "AML_COMMIT": COMMIT, "AML_MEMORY_LIMIT": "16GB"}  # 7-day rule evidence lists > 1 GB
 py = [sys.executable]
+import atexit
+atexit.register(lambda: shutil.rmtree(repo / "data", ignore_errors=True))
 sh(*py, str(repo / "scripts" / "build_db.py"), cwd=repo, env=env)
 sh(*py, "-m", "aml.eval_rules", cwd=repo, env=env, stdout=subprocess.DEVNULL)
 sh(*py, "-m", "aml.model", cwd=repo, env=env, stdout=subprocess.DEVNULL)

@@ -1,4 +1,5 @@
 """Paths and engine settings. Values here are plumbing, not pre-registered choices (see prereg.py)."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,5 +12,5 @@ CASES_DB = DATA_DIR / "cases.sqlite"
 RESULTS_DIR = ROOT / "results"
 FIG_DIR = ROOT / "figures"
 
-MEMORY_LIMIT = "1GB"
+MEMORY_LIMIT = os.environ.get("AML_MEMORY_LIMIT", "1GB")  # results do not depend on it
 THREADS = 2
