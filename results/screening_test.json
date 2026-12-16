@@ -1,0 +1,131 @@
+{
+  "note": "list names are real public sanctions-list entries; Indian names are synthetic (223-token vocabulary)",
+  "lists": {
+    "sdn.csv": {
+      "fetched_at": "2026-12-16T05:57:35+00:00",
+      "sha256": "21441944018bf592a598cdadb8a666d458e059548668feb0ee7d6dd24878cdd8"
+    },
+    "alt.csv": {
+      "fetched_at": "2026-12-16T05:57:39+00:00",
+      "sha256": "3403eb8de4b8e0d1918925252483a036666594c95b37494d778670b1851264b2"
+    },
+    "consolidated.xml": {
+      "fetched_at": "2026-12-16T05:57:43+00:00",
+      "sha256": "0a647a54e22b483bc602889acbff278abf310786c71ad96b7ec9adabddac79aa"
+    }
+  },
+  "names_indexed": 43695,
+  "entities": 20651,
+  "selected": {
+    "w_jw": 0.0,
+    "w_ts": 0.6,
+    "w_ph": 0.4,
+    "threshold": 0.81,
+    "val_alias_recall": 0.2621006131231197,
+    "val_indian_alert_rate": 0.0082
+  },
+  "test": {
+    "alias_queries": 53103,
+    "alias_entities": 4823,
+    "alias_recall_pooled": 0.2601547935144907,
+    "real_alias_original": {
+      "variant": "original",
+      "queries": 16434,
+      "hits": 5722,
+      "recall": 0.3481806011926494
+    },
+    "synthetic_variants": [
+      {
+        "variant": "initials",
+        "queries": 15873,
+        "hits": 1208,
+        "recall": 0.0761040761040761
+      },
+      {
+        "variant": "reorder",
+        "queries": 15873,
+        "hits": 5678,
+        "recall": 0.3577143577143577
+      },
+      {
+        "variant": "translit",
+        "queries": 4923,
+        "hits": 1207,
+        "recall": 0.24517570587040421
+      }
+    ],
+    "by_source": [
+      {
+        "source": "OFAC",
+        "queries": 47207,
+        "hits": 12040,
+        "recall": 0.2550469210074777
+      },
+      {
+        "source": "UN",
+        "queries": 5896,
+        "hits": 1775,
+        "recall": 0.3010515603799186
+      }
+    ],
+    "by_un_alias_quality": [
+      {
+        "quality": "Good",
+        "queries": 2913,
+        "hits": 1035,
+        "recall": 0.3553038105046344
+      },
+      {
+        "quality": "Low",
+        "queries": 900,
+        "hits": 185,
+        "recall": 0.20555555555555555
+      },
+      {
+        "quality": "a.k.a.",
+        "queries": 810,
+        "hits": 219,
+        "recall": 0.27037037037037037
+      },
+      {
+        "quality": "f.k.a.",
+        "queries": 34,
+        "hits": 5,
+        "recall": 0.14705882352941177
+      },
+      {
+        "quality": "primary",
+        "queries": 1239,
+        "hits": 331,
+        "recall": 0.26715092816787733
+      }
+    ],
+    "disclosure": {
+      "unwinnable_queries": 5,
+      "original_with_identical_twin": 359,
+      "original_recall_without_twins": 0.33362363919129084
+    },
+    "indian_names": 5000,
+    "indian_alert_rate": 0.0088,
+    "indian_alerts": 44,
+    "namesakes": 0,
+    "namesake_rate": 0.0,
+    "alert_rate_excluding_namesakes": 0.0088
+  },
+  "targets": {
+    "T3": {
+      "target": "alias recall >= 90%",
+      "value": 0.2601547935144907,
+      "hit": false
+    },
+    "T4": {
+      "target": "Indian-name alert rate <= 2%",
+      "value": 0.0088,
+      "hit": true
+    }
+  },
+  "caveats": [
+    "synthetic variants are not real-world misspellings",
+    "synthetic names from a 223-token vocabulary; real-world false-positive rate not measured"
+  ]
+}
