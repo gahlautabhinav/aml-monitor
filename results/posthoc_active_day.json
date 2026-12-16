@@ -1,0 +1,357 @@
+{
+  "label": "post-hoc analysis #1 after the test read, not pre-registered: rules alert on active account-days only",
+  "test_run": 2,
+  "preregistered_t1": {
+    "target": "model A recall >= rules recall + 10 pp",
+    "rules_recall": 0.06391752577319587,
+    "model_a_recall": 0.17989690721649484,
+    "gap_pp": 11.597938144329897,
+    "hit": true,
+    "framing": "model A uses windows up to 7 days; the rule library is restricted to the pre-registered W=3",
+    "core_gap_pp": 14.67430207587688
+  },
+  "preregistered_rules_alerts_on_inactive_days": 359,
+  "thresholds_active_day": {
+    "R1": 4,
+    "R2": 3,
+    "R3": 8,
+    "R4": 10,
+    "R5": null,
+    "R6": 10000,
+    "R7": null
+  },
+  "val_rules_active_day": {
+    "alerts": 2175,
+    "tp": 98,
+    "precision": 0.045057471264367814,
+    "recall": 0.06546426185704743,
+    "alerts_per_1k": 4.830714012846368,
+    "n_involved": 1497
+  },
+  "rules": {
+    "full": {
+      "alerts": 2888,
+      "tp": 165,
+      "precision": 0.05713296398891967,
+      "recall": 0.07938144329896907,
+      "alerts_per_1k": 5.8269273449952586,
+      "n_involved": 1940
+    },
+    "core": {
+      "alerts": 2847,
+      "tp": 124,
+      "precision": 0.04355461889708465,
+      "recall": 0.08876163206871868,
+      "alerts_per_1k": 5.754921600058216,
+      "n_involved": 1397
+    }
+  },
+  "model_a": {
+    "full": {
+      "alerts": 2888,
+      "tp": 366,
+      "precision": 0.12673130193905818,
+      "recall": 0.18505154639175259,
+      "alerts_per_1k": 5.8269273449952586,
+      "n_involved": 1940
+    },
+    "core": {
+      "alerts": 2847,
+      "tp": 325,
+      "precision": 0.1141552511415525,
+      "recall": 0.23264137437365784,
+      "alerts_per_1k": 5.754921600058216,
+      "n_involved": 1397
+    }
+  },
+  "typology_recall": {
+    "rules": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 15,
+          "caught": 6,
+          "recall": 0.4
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 13,
+          "recall": 0.8125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 2,
+          "recall": 0.16666666666666666
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 8,
+          "recall": 0.8
+        },
+        {
+          "typology": "STACK",
+          "attempts": 6,
+          "caught": 2,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 86,
+          "caught": 48,
+          "recall": 0.5581395348837209
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 11,
+          "caught": 3,
+          "recall": 0.2727272727272727
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 3,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 3,
+          "recall": 0.1875
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 1,
+          "recall": 0.08333333333333333
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 3,
+          "recall": 0.3
+        },
+        {
+          "typology": "STACK",
+          "attempts": 3,
+          "caught": 1,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 79,
+          "caught": 22,
+          "recall": 0.27848101265822783
+        }
+      ]
+    },
+    "model_a": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 15,
+          "caught": 9,
+          "recall": 0.6
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 14,
+          "recall": 0.875
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 7,
+          "recall": 0.5833333333333334
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 8,
+          "recall": 0.8
+        },
+        {
+          "typology": "STACK",
+          "attempts": 6,
+          "caught": 3,
+          "recall": 0.5
+        },
+        {
+          "typology": "ALL",
+          "attempts": 86,
+          "caught": 62,
+          "recall": 0.7209302325581395
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 11,
+          "caught": 9,
+          "recall": 0.8181818181818182
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 13,
+          "recall": 0.8125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 6,
+          "recall": 0.5
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 7,
+          "recall": 0.7
+        },
+        {
+          "typology": "STACK",
+          "attempts": 3,
+          "caught": 3,
+          "recall": 1.0
+        },
+        {
+          "typology": "ALL",
+          "attempts": 79,
+          "caught": 59,
+          "recall": 0.7468354430379747
+        }
+      ]
+    }
+  },
+  "per_day": {
+    "2022-09-09": {
+      "rules": 2384,
+      "model_a": 2384,
+      "model_a_candidates": 346604
+    },
+    "2022-09-10": {
+      "rules": 463,
+      "model_a": 463,
+      "model_a_candidates": 147834
+    },
+    "2022-09-11": {
+      "rules": 15,
+      "model_a": 15,
+      "model_a_candidates": 339
+    },
+    "2022-09-12": {
+      "rules": 10,
+      "model_a": 10,
+      "model_a_candidates": 239
+    },
+    "2022-09-13": {
+      "rules": 6,
+      "model_a": 6,
+      "model_a_candidates": 146
+    },
+    "2022-09-14": {
+      "rules": 6,
+      "model_a": 6,
+      "model_a_candidates": 95
+    },
+    "2022-09-15": {
+      "rules": 0,
+      "model_a": 0,
+      "model_a_candidates": 37
+    },
+    "2022-09-16": {
+      "rules": 1,
+      "model_a": 1,
+      "model_a_candidates": 35
+    },
+    "2022-09-17": {
+      "rules": 2,
+      "model_a": 2,
+      "model_a_candidates": 21
+    },
+    "2022-09-18": {
+      "rules": 1,
+      "model_a": 1,
+      "model_a_candidates": 10
+    }
+  },
+  "posthoc_gap_pp": {
+    "full": 10.567010309278352,
+    "core": 14.387974230493917
+  },
+  "posthoc_gap_meets_10pp": {
+    "full": true,
+    "core": true
+  }
+}

@@ -1,0 +1,39 @@
+# Deviations and post-hoc analyses
+
+This file records everything that departs from `PREREGISTRATION.md` (tag `prereg-v1`) and `PREREGISTRATION_v1.1.md` (tag `prereg-v1.1`), plus every analysis that was not pre-registered. The pre-registration files themselves stay unchanged. Data is synthetic (IBM AMLworld HI-Small).
+
+## Deviations from the pre-registration
+
+None so far. Pre-registered targets are judged only from the single test run (`results/test_runs.log`, run 1).
+
+## Engineering exceptions (no effect on results)
+
+- **Memory.** Peak RSS goes above the 1 GB working rule. DuckDB's `memory_limit` caps only its buffer pool, so the extra is Python and LightGBM.
+- **Where the test run executed.** The single P2 test run ran in a private Kaggle kernel with DuckDB `memory_limit` at 16 GB.
+  - The kernel ran `git archive` of commit d482e35, with pinned library versions and the dataset's sha256 checked.
+  - Its regenerated validation outputs equalled the committed ones, apart from line endings.
+  - An earlier kernel version ran out of memory during the validation dry run, before any test read.
+
+## Post-hoc analyses (not pre-registered; run after the test read)
+
+### #1: rules restricted to active account-days (`results/posthoc_active_day.json`, test run 2)
+
+**Why.** Rule window scores carry forward, so the pre-registered rules can alert an account on a day it made no transaction. In test run 1, 359 of the 2,506 B = 5 rule alerts (14.3%) fall on such days. A true positive needs the laundering day inside the split, so many of these alerts cannot score. Model A scores only active account-days. This asymmetry favours model A in T1, whose pre-registered margin was +11.6 pp against a 10 pp bar.
+
+**What was run.**
+1. Rule hits were filtered to active account-days, meaning at least one non-self transaction that day.
+2. The rules were re-tuned on validation at B = 5 with the pre-registered coordinate search. Tuning chose R1 ≥ 4, R2 ≥ 3, R3 ≥ 8, R4 ≥ 10 and R6 ≥ $10,000, with R5 and R7 off. On validation that gave recall 6.5% at 4.83 alerts per 1k.
+3. The result was applied once to test, with model A (the frozen booster) matched per day.
+4. Abhinav approved this second test read on 2026-12-16. It was logged before the read.
+
+**Result on test** (test-core, Sep 9–10, in brackets):
+
+| | Rules, active days only | Model A, matched |
+|---|---|---|
+| Alerts | 2,888 (5.83 / 1k) [2,847] | 2,888 [2,847] |
+| Account recall | 7.9% [8.9%] | 18.5% [23.3%] |
+| Pattern attempts caught | 48 / 86 [22 / 79] | 62 / 86 [59 / 79] |
+
+- **Gap:** +10.6 pp on full test and +14.4 pp on core, so it still clears 10 pp. The margin shrinks from 11.6 to 10.6 pp on full test.
+- **Volume:** the re-tuned rules realise more test volume (5.83 per 1k) than the pre-registered run (5.06 per 1k), because the volume budget is met on validation, not on test.
+- **Verdict:** the pre-registered T1 verdict (HIT, +11.6 pp) is unchanged. This analysis is reported beside it, not in place of it.
