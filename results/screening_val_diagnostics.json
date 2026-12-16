@@ -1,0 +1,126 @@
+{
+  "note": "validation only, selected screener; not pre-registered. Indian names are synthetic.",
+  "selected": {
+    "w_jw": 0.0,
+    "w_ts": 0.6,
+    "w_ph": 0.4,
+    "threshold": 0.81,
+    "val_alias_recall": 0.2621006131231197,
+    "val_indian_alert_rate": 0.0082
+  },
+  "alias_misses": {
+    "queries": 52518,
+    "all": {
+      "different": 0.3005,
+      "hit": 0.2621,
+      "near_identical": 0.2229,
+      "partial": 0.2143,
+      "unwinnable": 0.0002
+    },
+    "original_only": {
+      "hit": 0.3508,
+      "near_identical": 0.2717,
+      "different": 0.2153,
+      "partial": 0.1618,
+      "unwinnable": 0.0004
+    },
+    "near_identical_examples_entities": [
+      {
+        "query": "tropic tours gmbh",
+        "closest_same_entity_name": "tropicana tours gmbh",
+        "blend": 0.751351351
+      },
+      {
+        "query": "gama a islamiyya",
+        "closest_same_entity_name": "egyptian gama at islamiyya",
+        "blend": 0.72
+      },
+      {
+        "query": "hizballah",
+        "closest_same_entity_name": "lebanese hizballah",
+        "blend": 0.8
+      },
+      {
+        "query": "kahane chai",
+        "closest_same_entity_name": "kahane",
+        "blend": 0.8
+      },
+      {
+        "query": "palestine islamic jihad shaqaqi faction",
+        "closest_same_entity_name": "islamic jihad in palestine",
+        "blend": 0.763265306
+      }
+    ]
+  },
+  "indian_alerts": {
+    "names": 5000,
+    "alerts": 41,
+    "top_tokens": [
+      {
+        "token": "ahmed",
+        "names": 102,
+        "alerts": 11,
+        "alert_rate": 0.1078
+      },
+      {
+        "token": "hussain",
+        "names": 60,
+        "alerts": 8,
+        "alert_rate": 0.1333
+      },
+      {
+        "token": "muhammad",
+        "names": 54,
+        "alerts": 6,
+        "alert_rate": 0.1111
+      },
+      {
+        "token": "khan",
+        "names": 57,
+        "alerts": 4,
+        "alert_rate": 0.0702
+      },
+      {
+        "token": "a",
+        "names": 93,
+        "alerts": 3,
+        "alert_rate": 0.0323
+      },
+      {
+        "token": "khanna",
+        "names": 58,
+        "alerts": 3,
+        "alert_rate": 0.0517
+      },
+      {
+        "token": "sidhu",
+        "names": 50,
+        "alerts": 2,
+        "alert_rate": 0.04
+      },
+      {
+        "token": "rahman",
+        "names": 58,
+        "alerts": 2,
+        "alert_rate": 0.0345
+      },
+      {
+        "token": "ansari",
+        "names": 70,
+        "alerts": 2,
+        "alert_rate": 0.0286
+      },
+      {
+        "token": "nair",
+        "names": 67,
+        "alerts": 2,
+        "alert_rate": 0.0299
+      }
+    ]
+  },
+  "indian_test_overlap": {
+    "test_names": 5000,
+    "test_unique": 4381,
+    "test_names_also_in_val": 0.2294
+  }
+}

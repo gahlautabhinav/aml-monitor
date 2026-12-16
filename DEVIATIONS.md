@@ -45,3 +45,21 @@ The internal build plan listed some unit tests that disagreed with `PREREGISTRAT
 - **Gap:** +10.6 pp on full test and +14.4 pp on core, so it still clears 10 pp. The margin shrinks from 11.6 to 10.6 pp on full test.
 - **Volume:** the re-tuned rules realise more test volume (5.83 per 1k) than the pre-registered run (5.06 per 1k), because the volume budget is met on validation, not on test.
 - **Verdict:** the pre-registered T1 verdict (HIT, +11.6 pp) is unchanged. This analysis is reported beside it, not in place of it.
+
+### #2: screening diagnostics, validation only (`results/screening_val_diagnostics.json`)
+
+**Why.** T3 missed by a wide margin (26.0% against 90%). This splits the validation misses by cause. It reads no test results: it takes only the selected weights and threshold, which were chosen on validation. The Indian test half is used only for a name-overlap count, with no screening.
+
+**Result** (validation alias queries at weights JW 0, token-set 0.6, phonetic 0.4 and threshold 0.81; 52,518 queries):
+
+| Category | All variants | Real aliases ("original") |
+|---|---|---|
+| Hit | 26.2% | 35.1% |
+| Different name: every term < 0.80 against every other name of the entity | 30.1% | 21.5% |
+| Near-identical: some term ≥ 0.90, yet the blend misses | 22.3% | 27.2% |
+| Partial: the rest | 21.4% | 16.2% |
+| Unwinnable: empty query or no other name | 0.02% | 0.04% |
+
+- "Near-identical" counts any one term ≥ 0.90, Jaro-Winkler included, although its selected weight is 0.
+- **Indian-name alerts** concentrate on a few tokens: 41 of 5,000 validation names alert, and the tokens "ahmed" (11), "hussain" (8), "muhammad" (6) and "khan" (4) lead. One name can hold several of them.
+- **Overlap:** 22.9% of the Indian test names (1,147 of 5,000) also occur in the validation half; the test half holds 4,381 distinct names. T4 is therefore partly in-sample for the threshold choice.
