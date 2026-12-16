@@ -60,3 +60,11 @@ def test_floor_matches_exact_above_floor():
     for x, y in zip(a, b):
         hi = np.maximum.reduce(a) >= 0.8
         assert np.allclose(x[hi], y[hi])
+
+
+def test_exact_threshold_tie_is_a_hit():
+    # token-set ratio 2*9/20 = 0.90 exactly; with weights (0, 1, 0) it must pass threshold 0.90
+    from rapidfuzz import fuzz
+    assert fuzz.token_set_ratio("abcdefghi", "abcdefghixy") == 90
+    names = pd.DataFrame({"entity_id": ["E"], "name_id": [0], "name": ["abcdefghixy"]})
+    assert len(match.Screener(names, (0.0, 1.0, 0.0), 0.90).screen(["abcdefghi"])) == 1

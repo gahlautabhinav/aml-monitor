@@ -11,6 +11,7 @@ Run: .venv/Scripts/python -m aml.screening.eval
 """
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime
 
@@ -23,6 +24,7 @@ from aml.screening import lists, match, names, perturb
 from aml.screening.normalize import normalize
 
 FLOOR = min(prereg.SCREEN_THRESHOLDS)
+EPS = 10 ** -match.ROUND
 BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 
 
@@ -59,8 +61,8 @@ def best_scores(scr: match.Screener, qnorm: list[str], weights: np.ndarray, enti
         e = slice(s, s + match.BATCH)
         ex = None if exclude is None else [scr.pos_of_name_id.get(x) for x in exclude[e]]
         jw, ts, ph = scr.components(qnorm[e], ex, floor=FLOOR)
-        qi, ci = np.nonzero((jw >= FLOOR) | (ts >= FLOOR) | (ph >= FLOOR))
-        b = np.stack([jw[qi, ci], ts[qi, ci], ph[qi, ci]], axis=1).astype(np.float64) @ weights.T
+        qi, ci = np.nonzero((jw >= FLOOR - EPS) | (ts >= FLOOR - EPS) | (ph >= FLOOR - EPS))
+        b = np.round(np.stack([jw[qi, ci], ts[qi, ci], ph[qi, ci]], axis=1) @ weights.T, match.ROUND)
         np.maximum.at(best_all[e], qi, b)
         if entity is not None:
             own = ent_of[ci] == np.asarray(entity[e], dtype=object)[qi]
@@ -120,12 +122,35 @@ def plot_tradeoff(val_rows: pd.DataFrame, chosen: dict, path) -> None:
     plt.close(fig)
 
 
+def disclosure(scr: match.Screener, qt: pd.DataFrame, hit: np.ndarray) -> dict:
+    """Extra report lines (not targets): queries that cannot or trivially hit under leave-one-name-out."""
+    norm_of = dict(zip(scr.names["name_id"], scr.norm))
+    by_ent: dict[str, list] = {}
+    for nid, e, n in zip(scr.names["name_id"], scr.names["entity_id"], scr.norm):
+        by_ent.setdefault(e, []).append((nid, n))
+    others = [[n for nid, n in by_ent.get(e, []) if nid != src] for e, src in zip(qt.entity_id, qt.name_id)]
+    unwinnable = np.array([(not q) or not o for q, o in zip(qt["query"], others)])
+    twin = np.array([v == "original" and norm_of.get(src) in set(o)
+                     for v, src, o in zip(qt.variant, qt.name_id, others)])
+    orig = (qt.variant == "original").to_numpy()
+    keep = orig & ~twin
+    return {"unwinnable_queries": int(unwinnable.sum()),
+            "original_with_identical_twin": int(twin.sum()),
+            "original_recall_without_twins": float(hit[keep].mean()) if keep.any() else None}
+
+
 def main(rerun: bool = False) -> dict:
     out_json = config.RESULTS_DIR / "screening_test.json"
-    if out_json.exists() and not rerun:
-        sys.exit("results/screening_test.json exists: the screening test half was already read (re-run = deviation)")
+    log = config.RESULTS_DIR / "test_runs.log"
+    already = out_json.exists() or (log.exists() and re.search(r"^screening run:", log.read_text(), re.M))
+    if already and not rerun:
+        sys.exit("the screening test half was already read (results/test_runs.log); a re-run is a deviation")
+    dirty = bool(_git("status", "--porcelain"))
     ents = lists.load_entities(config.LIST_DIR)
     manifest = json.loads((config.LIST_DIR / "lists_manifest.json").read_text())
+    for fname, m in manifest.items():
+        got = hashlib.sha256((config.LIST_DIR / fname).read_bytes()).hexdigest()
+        assert got == m["sha256"], f"{fname} on disk does not match lists_manifest.json"
     scr = match.Screener(ents)
     q = alias_queries(ents)
     indian = names.synth_indian_names()
@@ -150,10 +175,9 @@ def main(rerun: bool = False) -> dict:
     del own_v, ind_v
 
     # ---- THE screening test read (logged first)
-    log = config.RESULTS_DIR / "test_runs.log"
     with log.open("a") as f:
         f.write(f"screening run: {datetime.now().isoformat(timespec='seconds')} at commit "
-                f"{_git('rev-parse', '--short', 'HEAD')}{' (DIRTY TREE)' if _git('status', '--porcelain') else ''}"
+                f"{_git('rev-parse', '--short', 'HEAD')}{' (DIRTY TREE)' if dirty else ''}"
                 f"{' -- POST-TEST RE-RUN, report as deviation' if rerun else ''}\n")
     w1, thr = W[i:i + 1], chosen["threshold"]
     qt = q[q.split == "test"].reset_index(drop=True)
@@ -177,7 +201,9 @@ def main(rerun: bool = False) -> dict:
             "real_alias_original": next(r for r in by_variant if r["variant"] == "original"),
             "synthetic_variants": [r for r in by_variant if r["variant"] != "original"],
             "by_source": _recall_rows(qt, hit, "source"),
-            "by_un_alias_quality": _recall_rows(qt[qt.source == "UN"], hit[qt.source.to_numpy() == "UN"], "quality"),
+            "by_un_alias_quality": _recall_rows(qt[qt.source == "UN"].fillna({"quality": "primary"}),
+                                                hit[qt.source.to_numpy() == "UN"], "quality"),
+            "disclosure": disclosure(scr, qt, hit),
             "indian_names": int(len(ind_test)), "indian_alert_rate": t4,
             "indian_alerts": int(alerted.sum()),
             "namesakes": int(namesake.sum()), "namesake_rate": float(namesake.mean()),

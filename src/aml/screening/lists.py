@@ -51,12 +51,12 @@ def _un(list_dir: Path) -> list[dict]:
             if primary:
                 rows.append({"entity_id": eid, "name": primary, "is_primary": True, "quality": None})
             for a in node.findall(f"{tag}_ALIAS"):
-                name = _clean(a.findtext("ALIAS_NAME"))
-                if name:
-                    rows.append({"entity_id": eid, "name": name, "is_primary": False,
-                                 "quality": _clean(a.findtext("QUALITY")) or None})
-            for r in rows:
-                r.setdefault("kind", kind)
+                for name in _clean(a.findtext("ALIAS_NAME")).split(";"):  # some fields pack several aliases
+                    if name.strip():
+                        rows.append({"entity_id": eid, "name": name.strip(), "is_primary": False,
+                                     "quality": _clean(a.findtext("QUALITY")) or None})
+        for r in rows:
+            r.setdefault("kind", kind)
     for r in rows:
         r["source"] = "UN"
     return rows

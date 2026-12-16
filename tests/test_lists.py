@@ -27,9 +27,10 @@ def test_ofac_alias_joined(ents):
 def test_un_individual_name_assembled(ents):
     u = ents[ents.entity_id == "UN:TSi.001"]
     assert u[u.is_primary].name.item() == "QORAN VELDT MOSSA"
-    assert sorted(u.quality.dropna()) == ["Good", "Low"] and len(u) == 3  # empty alias dropped
+    assert sorted(u.quality.dropna()) == ["Good", "Low", "Low"] and len(u) == 4  # ";" split, empty dropped
+    assert "Abu Q." in set(u.name)
     assert set(ents[ents.entity_id == "UN:TSe.001"].kind) == {"entity"}
 
 
 def test_name_ids_unique_and_eof_skipped(ents):
-    assert ents.name_id.is_unique and len(ents) == 3 + 3 + 3 + 2
+    assert ents.name_id.is_unique and len(ents) == 3 + 3 + 4 + 2

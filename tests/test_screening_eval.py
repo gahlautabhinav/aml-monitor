@@ -37,3 +37,13 @@ def test_select_tie_breaks():
 def test_entity_split_is_hash_parity():
     assert sev.entity_split("OFAC:36") in ("val", "test")
     assert sev.entity_split("OFAC:36") == sev.entity_split("OFAC:36")
+
+
+def test_disclosure_counts_twins_and_unwinnable():
+    names = pd.DataFrame({"entity_id": ["A", "A", "B", "B"], "name_id": [0, 1, 2, 3],
+                          "name": ["Zed Corp", "ZED CORP.", "Solo Name", "-"]})
+    s = match.Screener(names)
+    qt = pd.DataFrame({"entity_id": ["A", "B"], "name_id": [0, 2], "variant": ["original", "original"],
+                       "query": ["zed corp", "solo name"]})
+    d = sev.disclosure(s, qt, np.array([True, False]))
+    assert d == {"unwinnable_queries": 1, "original_with_identical_twin": 1, "original_recall_without_twins": 0.0}
