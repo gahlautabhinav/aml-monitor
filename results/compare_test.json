@@ -1,0 +1,1059 @@
+{
+  "note": "synthetic data (IBM AMLworld HI-Small); test split, frozen models and rules (single test run)",
+  "test_run": 1,
+  "days": {
+    "full": [
+      "2022-09-09",
+      "2022-09-10",
+      "2022-09-11",
+      "2022-09-12",
+      "2022-09-13",
+      "2022-09-14",
+      "2022-09-15",
+      "2022-09-16",
+      "2022-09-17",
+      "2022-09-18"
+    ],
+    "core": [
+      "2022-09-09",
+      "2022-09-10"
+    ]
+  },
+  "active_account_days": {
+    "full": 495630,
+    "core": 494707
+  },
+  "model_a_params": {
+    "objective": "binary",
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "min_child_samples": 100,
+    "verbose": -1,
+    "num_leaves": 63,
+    "learning_rate": 0.03,
+    "n_estimators": 800
+  },
+  "realised_volume_b5": {
+    "rules": {
+      "full": 2506,
+      "core": 2464
+    },
+    "model_a": {
+      "full": 2506,
+      "core": 2464
+    }
+  },
+  "budget_curve": [
+    {
+      "budget": 1,
+      "thresholds": {
+        "R1": 4,
+        "R2": 6,
+        "R3": 30,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 523,
+          "tp": 58,
+          "precision": 0.11089866156787763,
+          "recall": 0.023195876288659795,
+          "alerts_per_1k": 1.055222645925388,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 503,
+          "tp": 43,
+          "precision": 0.08548707753479125,
+          "recall": 0.030780243378668574,
+          "alerts_per_1k": 1.0167634579660283,
+          "n_involved": 1397
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 523,
+          "tp": 167,
+          "precision": 0.3193116634799235,
+          "recall": 0.08505154639175258,
+          "alerts_per_1k": 1.055222645925388,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 503,
+          "tp": 147,
+          "precision": 0.2922465208747515,
+          "recall": 0.10522548317823908,
+          "alerts_per_1k": 1.0167634579660283,
+          "n_involved": 1397
+        }
+      },
+      "per_day": {
+        "2022-09-09": {
+          "rules": 432,
+          "model_a": 432,
+          "model_a_candidates": 346604
+        },
+        "2022-09-10": {
+          "rules": 71,
+          "model_a": 71,
+          "model_a_candidates": 147834
+        },
+        "2022-09-11": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 339
+        },
+        "2022-09-12": {
+          "rules": 12,
+          "model_a": 12,
+          "model_a_candidates": 239
+        },
+        "2022-09-13": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 146
+        },
+        "2022-09-14": {
+          "rules": 4,
+          "model_a": 4,
+          "model_a_candidates": 95
+        },
+        "2022-09-15": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 37
+        },
+        "2022-09-16": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 35
+        },
+        "2022-09-17": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 21
+        },
+        "2022-09-18": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 10
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "thresholds": {
+        "R1": 4,
+        "R2": 4,
+        "R3": 30,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 864,
+          "tp": 60,
+          "precision": 0.06944444444444445,
+          "recall": 0.02422680412371134,
+          "alerts_per_1k": 1.7432358816052298,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 844,
+          "tp": 45,
+          "precision": 0.0533175355450237,
+          "recall": 0.03221188260558339,
+          "alerts_per_1k": 1.706060354917153,
+          "n_involved": 1397
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 864,
+          "tp": 194,
+          "precision": 0.22453703703703703,
+          "recall": 0.09896907216494845,
+          "alerts_per_1k": 1.7432358816052298,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 844,
+          "tp": 174,
+          "precision": 0.20616113744075829,
+          "recall": 0.12455261274158912,
+          "alerts_per_1k": 1.706060354917153,
+          "n_involved": 1397
+        }
+      },
+      "per_day": {
+        "2022-09-09": {
+          "rules": 752,
+          "model_a": 752,
+          "model_a_candidates": 346604
+        },
+        "2022-09-10": {
+          "rules": 92,
+          "model_a": 92,
+          "model_a_candidates": 147834
+        },
+        "2022-09-11": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 339
+        },
+        "2022-09-12": {
+          "rules": 12,
+          "model_a": 12,
+          "model_a_candidates": 239
+        },
+        "2022-09-13": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 146
+        },
+        "2022-09-14": {
+          "rules": 4,
+          "model_a": 4,
+          "model_a_candidates": 95
+        },
+        "2022-09-15": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 37
+        },
+        "2022-09-16": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 35
+        },
+        "2022-09-17": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 21
+        },
+        "2022-09-18": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 10
+        }
+      }
+    },
+    {
+      "budget": 5,
+      "thresholds": {
+        "R1": 4,
+        "R2": 3,
+        "R3": 8,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 2506,
+          "tp": 139,
+          "precision": 0.05546687948922586,
+          "recall": 0.06391752577319587,
+          "alerts_per_1k": 5.0561911103040575,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 2464,
+          "tp": 106,
+          "precision": 0.04301948051948052,
+          "recall": 0.07587687902648532,
+          "alerts_per_1k": 4.980725965066191,
+          "n_involved": 1397
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 2506,
+          "tp": 353,
+          "precision": 0.14086193136472466,
+          "recall": 0.17989690721649484,
+          "alerts_per_1k": 5.0561911103040575,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 2464,
+          "tp": 311,
+          "precision": 0.12621753246753248,
+          "recall": 0.22261989978525412,
+          "alerts_per_1k": 4.980725965066191,
+          "n_involved": 1397
+        }
+      },
+      "per_day": {
+        "2022-09-09": {
+          "rules": 2042,
+          "model_a": 2042,
+          "model_a_candidates": 346604
+        },
+        "2022-09-10": {
+          "rules": 422,
+          "model_a": 422,
+          "model_a_candidates": 147834
+        },
+        "2022-09-11": {
+          "rules": 10,
+          "model_a": 10,
+          "model_a_candidates": 339
+        },
+        "2022-09-12": {
+          "rules": 20,
+          "model_a": 20,
+          "model_a_candidates": 239
+        },
+        "2022-09-13": {
+          "rules": 6,
+          "model_a": 6,
+          "model_a_candidates": 146
+        },
+        "2022-09-14": {
+          "rules": 6,
+          "model_a": 6,
+          "model_a_candidates": 95
+        },
+        "2022-09-15": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 37
+        },
+        "2022-09-16": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 35
+        },
+        "2022-09-17": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 21
+        },
+        "2022-09-18": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 10
+        }
+      }
+    },
+    {
+      "budget": 10,
+      "thresholds": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 20,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 4598,
+          "tp": 86,
+          "precision": 0.018703784254023487,
+          "recall": 0.03711340206185567,
+          "alerts_per_1k": 9.27708169400561,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 4572,
+          "tp": 68,
+          "precision": 0.014873140857392825,
+          "recall": 0.048675733715103794,
+          "alerts_per_1k": 9.241834055309507,
+          "n_involved": 1397
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 4598,
+          "tp": 371,
+          "precision": 0.08068725532840365,
+          "recall": 0.1902061855670103,
+          "alerts_per_1k": 9.27708169400561,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 4572,
+          "tp": 345,
+          "precision": 0.07545931758530183,
+          "recall": 0.24695776664280603,
+          "alerts_per_1k": 9.241834055309507,
+          "n_involved": 1397
+        }
+      },
+      "per_day": {
+        "2022-09-09": {
+          "rules": 4414,
+          "model_a": 4414,
+          "model_a_candidates": 346604
+        },
+        "2022-09-10": {
+          "rules": 158,
+          "model_a": 158,
+          "model_a_candidates": 147834
+        },
+        "2022-09-11": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 339
+        },
+        "2022-09-12": {
+          "rules": 16,
+          "model_a": 16,
+          "model_a_candidates": 239
+        },
+        "2022-09-13": {
+          "rules": 4,
+          "model_a": 4,
+          "model_a_candidates": 146
+        },
+        "2022-09-14": {
+          "rules": 4,
+          "model_a": 4,
+          "model_a_candidates": 95
+        },
+        "2022-09-15": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 37
+        },
+        "2022-09-16": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 35
+        },
+        "2022-09-17": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 21
+        },
+        "2022-09-18": {
+          "rules": 0,
+          "model_a": 0,
+          "model_a_candidates": 10
+        }
+      }
+    },
+    {
+      "budget": 20,
+      "thresholds": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 6,
+        "R4": 10,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 9829,
+          "tp": 228,
+          "precision": 0.023196662936209176,
+          "recall": 0.10154639175257732,
+          "alerts_per_1k": 19.831325787381715,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 9749,
+          "tp": 167,
+          "precision": 0.017129962047389476,
+          "recall": 0.11954187544738726,
+          "alerts_per_1k": 19.706614218112943,
+          "n_involved": 1397
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 9829,
+          "tp": 628,
+          "precision": 0.06389256282429545,
+          "recall": 0.3170103092783505,
+          "alerts_per_1k": 19.831325787381715,
+          "n_involved": 1940
+        },
+        "core": {
+          "alerts": 9749,
+          "tp": 548,
+          "precision": 0.056210893424966664,
+          "recall": 0.39226914817465997,
+          "alerts_per_1k": 19.706614218112943,
+          "n_involved": 1397
+        }
+      },
+      "per_day": {
+        "2022-09-09": {
+          "rules": 8869,
+          "model_a": 8869,
+          "model_a_candidates": 346604
+        },
+        "2022-09-10": {
+          "rules": 880,
+          "model_a": 880,
+          "model_a_candidates": 147834
+        },
+        "2022-09-11": {
+          "rules": 16,
+          "model_a": 16,
+          "model_a_candidates": 339
+        },
+        "2022-09-12": {
+          "rules": 39,
+          "model_a": 39,
+          "model_a_candidates": 239
+        },
+        "2022-09-13": {
+          "rules": 9,
+          "model_a": 9,
+          "model_a_candidates": 146
+        },
+        "2022-09-14": {
+          "rules": 11,
+          "model_a": 11,
+          "model_a_candidates": 95
+        },
+        "2022-09-15": {
+          "rules": 1,
+          "model_a": 1,
+          "model_a_candidates": 37
+        },
+        "2022-09-16": {
+          "rules": 1,
+          "model_a": 1,
+          "model_a_candidates": 35
+        },
+        "2022-09-17": {
+          "rules": 2,
+          "model_a": 2,
+          "model_a_candidates": 21
+        },
+        "2022-09-18": {
+          "rules": 1,
+          "model_a": 1,
+          "model_a_candidates": 10
+        }
+      }
+    }
+  ],
+  "sensitivity_w7": {
+    "label": "rules, 7-day window (sensitivity, added after P1, no target)",
+    "thresholds": {
+      "R1": 7,
+      "R2": 3,
+      "R3": null,
+      "R4": null,
+      "R5": null,
+      "R6": 10000,
+      "R7": null
+    },
+    "rules": {
+      "full": {
+        "alerts": 2491,
+        "tp": 90,
+        "precision": 0.03613006824568447,
+        "recall": 0.029381443298969072,
+        "alerts_per_1k": 5.025926598470633,
+        "n_involved": 1940
+      },
+      "core": {
+        "alerts": 2260,
+        "tp": 51,
+        "precision": 0.02256637168141593,
+        "recall": 0.03650680028632784,
+        "alerts_per_1k": 4.568360666010386,
+        "n_involved": 1397
+      }
+    },
+    "model_a": {
+      "full": {
+        "alerts": 2491,
+        "tp": 450,
+        "precision": 0.18065034122842233,
+        "recall": 0.21804123711340206,
+        "alerts_per_1k": 5.025926598470633,
+        "n_involved": 1940
+      },
+      "core": {
+        "alerts": 2260,
+        "tp": 219,
+        "precision": 0.09690265486725663,
+        "recall": 0.15676449534717252,
+        "alerts_per_1k": 4.568360666010386,
+        "n_involved": 1397
+      }
+    },
+    "per_day": {
+      "2022-09-09": {
+        "rules": 2202,
+        "model_a": 2202,
+        "model_a_candidates": 346604
+      },
+      "2022-09-10": {
+        "rules": 58,
+        "model_a": 58,
+        "model_a_candidates": 147834
+      },
+      "2022-09-11": {
+        "rules": 0,
+        "model_a": 0,
+        "model_a_candidates": 339
+      },
+      "2022-09-12": {
+        "rules": 177,
+        "model_a": 177,
+        "model_a_candidates": 239
+      },
+      "2022-09-13": {
+        "rules": 18,
+        "model_a": 18,
+        "model_a_candidates": 146
+      },
+      "2022-09-14": {
+        "rules": 0,
+        "model_a": 0,
+        "model_a_candidates": 95
+      },
+      "2022-09-15": {
+        "rules": 25,
+        "model_a": 25,
+        "model_a_candidates": 37
+      },
+      "2022-09-16": {
+        "rules": 7,
+        "model_a": 7,
+        "model_a_candidates": 35
+      },
+      "2022-09-17": {
+        "rules": 0,
+        "model_a": 0,
+        "model_a_candidates": 21
+      },
+      "2022-09-18": {
+        "rules": 4,
+        "model_a": 4,
+        "model_a_candidates": 10
+      }
+    }
+  },
+  "typology_recall": {
+    "rules": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 15,
+          "caught": 6,
+          "recall": 0.4
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 3,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 9,
+          "recall": 0.5625
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 2,
+          "recall": 0.16666666666666666
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 8,
+          "recall": 0.8
+        },
+        {
+          "typology": "STACK",
+          "attempts": 6,
+          "caught": 3,
+          "recall": 0.5
+        },
+        {
+          "typology": "ALL",
+          "attempts": 86,
+          "caught": 41,
+          "recall": 0.47674418604651164
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 11,
+          "caught": 3,
+          "recall": 0.2727272727272727
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 3,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 2,
+          "recall": 0.125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 1,
+          "recall": 0.08333333333333333
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 3,
+          "recall": 0.3
+        },
+        {
+          "typology": "STACK",
+          "attempts": 3,
+          "caught": 1,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 79,
+          "caught": 21,
+          "recall": 0.26582278481012656
+        }
+      ]
+    },
+    "model_a": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 15,
+          "caught": 9,
+          "recall": 0.6
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 13,
+          "recall": 0.8125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 6,
+          "recall": 0.5
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 8,
+          "recall": 0.8
+        },
+        {
+          "typology": "STACK",
+          "attempts": 6,
+          "caught": 3,
+          "recall": 0.5
+        },
+        {
+          "typology": "ALL",
+          "attempts": 86,
+          "caught": 59,
+          "recall": 0.686046511627907
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 11,
+          "caught": 9,
+          "recall": 0.8181818181818182
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 7,
+          "recall": 0.7777777777777778
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 10,
+          "recall": 0.625
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 6,
+          "recall": 0.5
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 7,
+          "recall": 0.7
+        },
+        {
+          "typology": "STACK",
+          "attempts": 3,
+          "caught": 3,
+          "recall": 1.0
+        },
+        {
+          "typology": "ALL",
+          "attempts": 79,
+          "caught": 55,
+          "recall": 0.6962025316455697
+        }
+      ]
+    },
+    "rules_w7_sensitivity": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 15,
+          "caught": 10,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 5,
+          "recall": 0.5555555555555556
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 3,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 5,
+          "recall": 0.3125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 5,
+          "recall": 0.4166666666666667
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 6,
+          "recall": 0.6
+        },
+        {
+          "typology": "STACK",
+          "attempts": 6,
+          "caught": 4,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "ALL",
+          "attempts": 86,
+          "caught": 40,
+          "recall": 0.46511627906976744
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 11,
+          "caught": 4,
+          "recall": 0.36363636363636365
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 4,
+          "recall": 0.4444444444444444
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 9,
+          "caught": 3,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 16,
+          "caught": 2,
+          "recall": 0.125
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 12,
+          "caught": 1,
+          "recall": 0.08333333333333333
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 10,
+          "caught": 4,
+          "recall": 0.4
+        },
+        {
+          "typology": "STACK",
+          "attempts": 3,
+          "caught": 1,
+          "recall": 0.3333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 79,
+          "caught": 21,
+          "recall": 0.26582278481012656
+        }
+      ]
+    }
+  },
+  "txn_level": {
+    "heading": "not directly comparable to Altman et al. 2023 (day-boundary split)",
+    "model_b_threshold": 0.6841014224832227,
+    "model_b": {
+      "full": {
+        "precision": 0.38530465949820786,
+        "recall": 0.40037243947858475,
+        "f1": 0.3926940639269407
+      },
+      "core": {
+        "precision": 0.21779141104294478,
+        "recall": 0.29707112970711297,
+        "f1": 0.25132743362831855
+      }
+    },
+    "rules": {
+      "full": {
+        "precision": 0.011094071197833393,
+        "recall": 0.21104903786468032,
+        "f1": 0.021080042160084318
+      },
+      "core": {
+        "precision": 0.004996029645314981,
+        "recall": 0.1579497907949791,
+        "f1": 0.009685695958948044
+      },
+      "note": "flagged = evidence transactions of kept B=5 alerts (core: alerts dated in core)"
+    }
+  },
+  "tail": {
+    "tail_days": [
+      "2022-09-11",
+      "2022-09-12",
+      "2022-09-13",
+      "2022-09-14",
+      "2022-09-15",
+      "2022-09-16",
+      "2022-09-17",
+      "2022-09-18"
+    ],
+    "laundering_tx_share": 0.4065797641216636,
+    "laundering_tx": 1611,
+    "involved_acct_days_share": 0.3808343659644775
+  },
+  "targets": {
+    "T1": {
+      "target": "model A recall >= rules recall + 10 pp",
+      "rules_recall": 0.06391752577319587,
+      "model_a_recall": 0.17989690721649484,
+      "gap_pp": 11.597938144329897,
+      "hit": true,
+      "framing": "model A uses windows up to 7 days; the rule library is restricted to the pre-registered W=3",
+      "core_gap_pp": 14.67430207587688
+    },
+    "T2": {
+      "target": "rules catch >= 60% of pattern attempts",
+      "attempt_recall": 0.47674418604651164,
+      "hit": false,
+      "core_attempt_recall": 0.26582278481012656
+    },
+    "T5": {
+      "target": "report only",
+      "model_b_f1": 0.3926940639269407,
+      "core_f1": 0.25132743362831855
+    }
+  }
+}
