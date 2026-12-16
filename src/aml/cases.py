@@ -101,12 +101,22 @@ def main(split: str = "val") -> dict:
     """Demo store from the tuned rules' alerts on one split (validation by default; never reads test labels)."""
     import pandas as pd
 
-    from aml import db, eval_rules, prereg, rules
+    from aml import db, eval_rules, metrics, prereg, rules
 
     tuned = json.loads((config.RESULTS_DIR / "rules_val.json").read_text())["thresholds"]
     duck = db.connect(read_only=True)
-    days, hits, _, _ = eval_rules.load_split(duck, split)
+    days, hits, launder, active = eval_rules.load_split(duck, split)
     alerts = rules.select_alerts(hits, tuned, prereg.W_DAYS)
+    # label-based precision per rule (ground truth from synthetic labels, not analyst decisions)
+    prec = {}
+    for r in rules.RULE_IDS:
+        sub = alerts[alerts["rules"].map(lambda rs: r in rs)]
+        if len(sub):
+            m = metrics.account_metrics(sub, launder, days, active, prereg.W_DAYS)
+            prec[r] = {"alerts": m["alerts"], "true_positives": m["tp"], "precision": m["precision"]}
+    (config.RESULTS_DIR / f"precision_by_rule_{split}.json").write_text(json.dumps(
+        {"note": "synthetic labels (IBM AMLworld); alerts from the tuned rules at B=5; a rule's alerts are those "
+                 "it fired on, so multi-rule alerts count for each rule", "split": split, "rules": prec}, indent=2))
     ids = sorted({int(t) for ev in alerts["evidence"] for t in ev})
     duck.register("ids", pd.DataFrame({"tx_id": ids}))
     ev = duck.execute("SELECT tx_id, strftime(ts, '%Y-%m-%d %H:%M') AS ts, src, dst, usd_paid AS usd, "

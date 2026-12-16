@@ -1,0 +1,26 @@
+{
+  "note": "synthetic labels (IBM AMLworld); alerts from the tuned rules at B=5; a rule's alerts are those it fired on, so multi-rule alerts count for each rule",
+  "split": "val",
+  "rules": {
+    "R1": {
+      "alerts": 158,
+      "true_positives": 16,
+      "precision": 0.10126582278481013
+    },
+    "R2": {
+      "alerts": 782,
+      "true_positives": 7,
+      "precision": 0.008951406649616368
+    },
+    "R3": {
+      "alerts": 1289,
+      "true_positives": 50,
+      "precision": 0.038789759503491075
+    },
+    "R6": {
+      "alerts": 14,
+      "true_positives": 12,
+      "precision": 0.8571428571428571
+    }
+  }
+}
