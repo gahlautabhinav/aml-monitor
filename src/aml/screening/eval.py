@@ -93,8 +93,16 @@ def plot_tradeoff(val_rows: pd.DataFrame, chosen: dict, path) -> None:
 
     w = (val_rows.w_jw == chosen["w_jw"]) & (val_rows.w_ts == chosen["w_ts"]) & (val_rows.w_ph == chosen["w_ph"])
     d = val_rows[w].sort_values("threshold")
+    # frontier over every (weights, threshold) pair: best recall at or below each alert rate
+    f = val_rows.sort_values(["alert_rate", "alias_recall"], ascending=[True, False])
+    f = f[f.alias_recall > f.alias_recall.cummax().shift(fill_value=-1)]
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
-    ax.plot(d.alert_rate, d.alias_recall, color=BLUE, lw=2, marker="o", ms=5, zorder=3)
+    ax.scatter(val_rows.alert_rate, val_rows.alias_recall, s=6, color=INK2, alpha=0.25, edgecolors="none", zorder=1,
+               label="every weight x threshold pair")
+    ax.step(f.alert_rate, f.alias_recall, where="post", color=INK2, lw=1.2, zorder=2,
+            label="best recall at each alert rate")
+    ax.plot(d.alert_rate, d.alias_recall, color=BLUE, lw=2, marker="o", ms=5, zorder=3, label="selected weights")
+    ax.set_xscale("log")
     for _, r in d.iloc[[0, -1]].iterrows():
         ax.annotate(f"{r.threshold:.2f}", (r.alert_rate, r.alias_recall), textcoords="offset points",
                     xytext=(6, 4), fontsize=8, color=INK2)
@@ -103,7 +111,8 @@ def plot_tradeoff(val_rows: pd.DataFrame, chosen: dict, path) -> None:
     ax.annotate(f"selected {chosen['threshold']:.2f}", (c.alert_rate, c.alias_recall), textcoords="offset points",
                 xytext=(8, -12), fontsize=8, color=INK)
     ax.axvline(prereg.SCREEN_MAX_ALERT_RATE, color=INK2, lw=1, ls="--", zorder=1)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v * 100:g}%"))
+    ax.legend(loc="upper left", fontsize=7, frameon=False)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
     ax.set_xlabel("synthetic Indian names with an alert (validation)", color=INK2)
     ax.set_ylabel("list aliases found (validation)", color=INK2)
@@ -114,8 +123,8 @@ def plot_tradeoff(val_rows: pd.DataFrame, chosen: dict, path) -> None:
     ax.tick_params(colors=INK2)
     ax.set_title(f"Screening threshold trade-off, weights (JW {chosen['w_jw']:.1f}, token-set "
                  f"{chosen['w_ts']:.1f}, phonetic {chosen['w_ph']:.1f})", loc="left", fontsize=10, color=INK)
-    fig.text(0.01, 0.01, "Validation half only. Dashed line: 2% alert cap. Labels: threshold. Indian names are "
-             "synthetic; aliases from OFAC SDN and UN lists.", fontsize=7, color=INK2)
+    fig.text(0.01, 0.01, "Validation half only. Log x axis. Dashed line: 2% alert cap. Labels: threshold. Indian "
+             "names are synthetic; aliases from OFAC SDN and UN lists.", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150, facecolor="white")
