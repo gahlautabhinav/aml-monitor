@@ -64,14 +64,9 @@ sh(*py, "-m", "aml.eval_rules", cwd=repo, env=env, stdout=subprocess.DEVNULL)
 sh(*py, "-m", "aml.model", cwd=repo, env=env, stdout=subprocess.DEVNULL)
 
 new = {p: json.loads((repo / "results" / p).read_text()) for p in committed}
-assert new["rules_val.json"]["thresholds"] == committed["rules_val.json"]["thresholds"], "val rule thresholds differ"
-assert new["rules_val.json"]["account_metrics"] == committed["rules_val.json"]["account_metrics"], "val metrics differ"
-for k in ("model_a", "model_b"):
-    a, b = new["models_val.json"][k], committed["models_val.json"][k]
-    assert a["params"] == b["params"], f"{k}: selected config differs"
-    for x, y in zip(a["tried"], b["tried"]):
-        assert abs(x["val_pr_auc"] - y["val_pr_auc"]) < 1e-4, f"{k}: val PR-AUC differs {x} {y}"
-print("validation outputs match the committed ones", flush=True)
+for p in committed:  # every tuned threshold, budget-curve entry, model config, PR-AUC and txn threshold
+    assert new[p] == committed[p], f"{p}: regenerated validation output differs from the committed one"
+print("validation outputs equal the committed ones", flush=True)
 print(json.dumps({k: new["models_val.json"][k]["tried"] for k in ("model_a", "model_b")}), flush=True)
 
 print(json.dumps({k: {"txn_threshold_kaggle": new["models_val.json"][k].get("txn_threshold"),
@@ -139,6 +134,8 @@ def main(slug: str, push_only: bool = False, rerun: bool = False) -> None:
     (out / "log.txt").write_text(log, encoding="utf-8")
     for f in res.get("files") or []:
         dest = out / f["fileName"]
+        if not dest.resolve().is_relative_to(out.resolve()):
+            sys.exit(f"refusing output path outside kaggle_out/: {f['fileName']!r}")
         dest.parent.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(f["url"], timeout=300) as r:
             dest.write_bytes(r.read())

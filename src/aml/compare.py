@@ -68,8 +68,9 @@ def _git(*args) -> str:
 
 def _log_run() -> int:
     log = config.RESULTS_DIR / "test_runs.log"
-    head = os.environ.get("AML_COMMIT") or _git("rev-parse", "--short", "HEAD")
-    dirty = "" if os.environ.get("AML_COMMIT") else _git("status", "--porcelain")
+    on_kaggle = bool(os.environ.get("AML_COMMIT")) and os.path.isdir("/kaggle")  # kernel runs `git archive HEAD`
+    head = os.environ["AML_COMMIT"] if on_kaggle else _git("rev-parse", "--short", "HEAD")
+    dirty = "" if on_kaggle else _git("status", "--porcelain")
     n = len(log.read_text().splitlines()) + 1 if log.exists() else 1
     with log.open("a") as f:
         f.write(f"run {n}: {datetime.now().isoformat(timespec='seconds')} at commit {head}"
@@ -173,8 +174,10 @@ def main(split: str = "test", rebuild: bool = True) -> dict:
     committed = json.loads((config.RESULTS_DIR / "rules_val.json").read_text())["thresholds"]
     assert tuned[prereg.BUDGET_PER_1K] == committed, "val tuning no longer matches results/rules_val.json"
     del vhits
-    tuned7 = eval_rules.tune_at(_hits(con, "rule_hits_w7", vdays, evidence=False), vlaunder, vdays, vactive,
-                                prereg.BUDGET_PER_1K)
+    vh7 = _hits(con, "rule_hits_w7", vdays, evidence=False)
+    tuned7 = eval_rules.tune_at(vh7, vlaunder, vdays, vactive, prereg.BUDGET_PER_1K)
+    sens_val = metrics.account_metrics(rules.select_alerts(vh7, tuned7, W, detail=False), vlaunder, vdays, vactive, W)
+    del vh7
     mval = json.loads((config.RESULTS_DIR / "models_val.json").read_text())
     bst_a = lgb.Booster(model_file=str(model.MODEL_DIR / "model_a.txt"))
     bst_b = lgb.Booster(model_file=str(model.MODEL_DIR / "model_b.txt"))
@@ -184,7 +187,7 @@ def main(split: str = "test", rebuild: bool = True) -> dict:
     # ---- THE test read (or the validation dry run)
     run_no = _log_run() if split == "test" else None
     days = eval_rules.split_days(con, split)
-    core = [d for d in days if str(d) in prereg.TEST_CORE] if split == "test" else days
+    core = [d for d in days if prereg.TEST_CORE[0] <= str(d) <= prereg.TEST_CORE[1]] if split == "test" else days
     views = {"full": days, "core": core}
     active = {"full": _active(con, days), "core": _active(con, core)}
     hits = _hits(con, "rule_hits", days)
@@ -210,6 +213,7 @@ def main(split: str = "test", rebuild: bool = True) -> dict:
     m7 = budget_alerts(scored, _per_day(r7), W)
     del hits, hits7
     sens = {"label": "rules, 7-day window (sensitivity, added after P1, no target)", "thresholds": tuned7,
+            "val_rules": sens_val,
             **_views({"rules": r7, "model_a": m7}, launder, views, active), "per_day": per_day_counts(r7, m7, scored)}
 
     pad = labels.pattern_acct_days(con, split)

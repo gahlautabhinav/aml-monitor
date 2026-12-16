@@ -1,0 +1,802 @@
+{
+  "note": "synthetic data (IBM AMLworld HI-Small); val split, frozen models and rules (DRY RUN, not a result)",
+  "test_run": null,
+  "days": {
+    "full": [
+      "2022-09-07",
+      "2022-09-08"
+    ],
+    "core": [
+      "2022-09-07",
+      "2022-09-08"
+    ]
+  },
+  "active_account_days": {
+    "full": 450244,
+    "core": 450244
+  },
+  "model_a_params": {
+    "objective": "binary",
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "min_child_samples": 100,
+    "verbose": -1,
+    "num_leaves": 63,
+    "learning_rate": 0.03,
+    "n_estimators": 800
+  },
+  "realised_volume_b5": {
+    "rules": {
+      "full": 2232,
+      "core": 2232
+    },
+    "model_a": {
+      "full": 2232,
+      "core": 2232
+    }
+  },
+  "budget_curve": [
+    {
+      "budget": 1,
+      "thresholds": {
+        "R1": 4,
+        "R2": 6,
+        "R3": 30,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 447,
+          "tp": 35,
+          "precision": 0.07829977628635347,
+          "recall": 0.02338009352037408,
+          "alerts_per_1k": 0.9927950178125639,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 447,
+          "tp": 35,
+          "precision": 0.07829977628635347,
+          "recall": 0.02338009352037408,
+          "alerts_per_1k": 0.9927950178125639,
+          "n_involved": 1497
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 447,
+          "tp": 237,
+          "precision": 0.5302013422818792,
+          "recall": 0.15831663326653306,
+          "alerts_per_1k": 0.9927950178125639,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 447,
+          "tp": 237,
+          "precision": 0.5302013422818792,
+          "recall": 0.15831663326653306,
+          "alerts_per_1k": 0.9927950178125639,
+          "n_involved": 1497
+        }
+      },
+      "per_day": {
+        "2022-09-07": {
+          "rules": 359,
+          "model_a": 359,
+          "model_a_candidates": 224943
+        },
+        "2022-09-08": {
+          "rules": 88,
+          "model_a": 88,
+          "model_a_candidates": 225035
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "thresholds": {
+        "R1": 4,
+        "R2": 4,
+        "R3": 30,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 843,
+          "tp": 36,
+          "precision": 0.042704626334519574,
+          "recall": 0.02404809619238477,
+          "alerts_per_1k": 1.872318120841144,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 843,
+          "tp": 36,
+          "precision": 0.042704626334519574,
+          "recall": 0.02404809619238477,
+          "alerts_per_1k": 1.872318120841144,
+          "n_involved": 1497
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 843,
+          "tp": 325,
+          "precision": 0.38552787663107946,
+          "recall": 0.21710086840347362,
+          "alerts_per_1k": 1.872318120841144,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 843,
+          "tp": 325,
+          "precision": 0.38552787663107946,
+          "recall": 0.21710086840347362,
+          "alerts_per_1k": 1.872318120841144,
+          "n_involved": 1497
+        }
+      },
+      "per_day": {
+        "2022-09-07": {
+          "rules": 570,
+          "model_a": 570,
+          "model_a_candidates": 224943
+        },
+        "2022-09-08": {
+          "rules": 273,
+          "model_a": 273,
+          "model_a_candidates": 225035
+        }
+      }
+    },
+    {
+      "budget": 5,
+      "thresholds": {
+        "R1": 4,
+        "R2": 3,
+        "R3": 8,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 2232,
+          "tp": 85,
+          "precision": 0.03808243727598566,
+          "recall": 0.05678022712090848,
+          "alerts_per_1k": 4.957312035251997,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 2232,
+          "tp": 85,
+          "precision": 0.03808243727598566,
+          "recall": 0.05678022712090848,
+          "alerts_per_1k": 4.957312035251997,
+          "n_involved": 1497
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 2232,
+          "tp": 472,
+          "precision": 0.2114695340501792,
+          "recall": 0.3152972611890448,
+          "alerts_per_1k": 4.957312035251997,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 2232,
+          "tp": 472,
+          "precision": 0.2114695340501792,
+          "recall": 0.3152972611890448,
+          "alerts_per_1k": 4.957312035251997,
+          "n_involved": 1497
+        }
+      },
+      "per_day": {
+        "2022-09-07": {
+          "rules": 1599,
+          "model_a": 1599,
+          "model_a_candidates": 224943
+        },
+        "2022-09-08": {
+          "rules": 633,
+          "model_a": 633,
+          "model_a_candidates": 225035
+        }
+      }
+    },
+    {
+      "budget": 10,
+      "thresholds": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 20,
+        "R4": null,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 4478,
+          "tp": 56,
+          "precision": 0.012505582849486378,
+          "recall": 0.03740814963259853,
+          "alerts_per_1k": 9.945718321621165,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 4478,
+          "tp": 56,
+          "precision": 0.012505582849486378,
+          "recall": 0.03740814963259853,
+          "alerts_per_1k": 9.945718321621165,
+          "n_involved": 1497
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 4478,
+          "tp": 557,
+          "precision": 0.12438588655649843,
+          "recall": 0.37207748830995324,
+          "alerts_per_1k": 9.945718321621165,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 4478,
+          "tp": 557,
+          "precision": 0.12438588655649843,
+          "recall": 0.37207748830995324,
+          "alerts_per_1k": 9.945718321621165,
+          "n_involved": 1497
+        }
+      },
+      "per_day": {
+        "2022-09-07": {
+          "rules": 4100,
+          "model_a": 4100,
+          "model_a_candidates": 224943
+        },
+        "2022-09-08": {
+          "rules": 378,
+          "model_a": 378,
+          "model_a_candidates": 225035
+        }
+      }
+    },
+    {
+      "budget": 20,
+      "thresholds": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 6,
+        "R4": 10,
+        "R5": null,
+        "R6": 10000,
+        "R7": null
+      },
+      "rules": {
+        "full": {
+          "alerts": 8898,
+          "tp": 146,
+          "precision": 0.01640818161384581,
+          "recall": 0.09752839011356046,
+          "alerts_per_1k": 19.762617602899763,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 8898,
+          "tp": 146,
+          "precision": 0.01640818161384581,
+          "recall": 0.09752839011356046,
+          "alerts_per_1k": 19.762617602899763,
+          "n_involved": 1497
+        }
+      },
+      "model_a": {
+        "full": {
+          "alerts": 8898,
+          "tp": 748,
+          "precision": 0.08406383456956619,
+          "recall": 0.49966599866399464,
+          "alerts_per_1k": 19.762617602899763,
+          "n_involved": 1497
+        },
+        "core": {
+          "alerts": 8898,
+          "tp": 748,
+          "precision": 0.08406383456956619,
+          "recall": 0.49966599866399464,
+          "alerts_per_1k": 19.762617602899763,
+          "n_involved": 1497
+        }
+      },
+      "per_day": {
+        "2022-09-07": {
+          "rules": 7235,
+          "model_a": 7235,
+          "model_a_candidates": 224943
+        },
+        "2022-09-08": {
+          "rules": 1663,
+          "model_a": 1663,
+          "model_a_candidates": 225035
+        }
+      }
+    }
+  ],
+  "sensitivity_w7": {
+    "label": "rules, 7-day window (sensitivity, added after P1, no target)",
+    "thresholds": {
+      "R1": 7,
+      "R2": 3,
+      "R3": null,
+      "R4": null,
+      "R5": null,
+      "R6": 10000,
+      "R7": null
+    },
+    "rules": {
+      "full": {
+        "alerts": 2217,
+        "tp": 55,
+        "precision": 0.02480829950383401,
+        "recall": 0.03674014696058784,
+        "alerts_per_1k": 4.923996766197884,
+        "n_involved": 1497
+      },
+      "core": {
+        "alerts": 2217,
+        "tp": 55,
+        "precision": 0.02480829950383401,
+        "recall": 0.03674014696058784,
+        "alerts_per_1k": 4.923996766197884,
+        "n_involved": 1497
+      }
+    },
+    "model_a": {
+      "full": {
+        "alerts": 2217,
+        "tp": 457,
+        "precision": 0.20613441587731168,
+        "recall": 0.30527722110888444,
+        "alerts_per_1k": 4.923996766197884,
+        "n_involved": 1497
+      },
+      "core": {
+        "alerts": 2217,
+        "tp": 457,
+        "precision": 0.20613441587731168,
+        "recall": 0.30527722110888444,
+        "alerts_per_1k": 4.923996766197884,
+        "n_involved": 1497
+      }
+    },
+    "per_day": {
+      "2022-09-07": {
+        "rules": 1908,
+        "model_a": 1908,
+        "model_a_candidates": 224943
+      },
+      "2022-09-08": {
+        "rules": 309,
+        "model_a": 309,
+        "model_a_candidates": 225035
+      }
+    }
+  },
+  "typology_recall": {
+    "rules": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 2,
+          "recall": 0.2857142857142857
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 4,
+          "recall": 0.4
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 1,
+          "recall": 0.25
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 1,
+          "recall": 0.2
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 1,
+          "recall": 0.08333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 11,
+          "recall": 0.171875
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 2,
+          "recall": 0.2857142857142857
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 4,
+          "recall": 0.4
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 1,
+          "recall": 0.25
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 1,
+          "recall": 0.2
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 1,
+          "recall": 0.08333333333333333
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 11,
+          "recall": 0.171875
+        }
+      ]
+    },
+    "model_a": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 6,
+          "recall": 0.8571428571428571
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 6,
+          "recall": 0.75
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 10,
+          "recall": 1.0
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 3,
+          "recall": 0.75
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 2,
+          "recall": 0.4
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 8,
+          "recall": 0.8888888888888888
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 11,
+          "recall": 0.9166666666666666
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 52,
+          "recall": 0.8125
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 6,
+          "recall": 0.8571428571428571
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 6,
+          "recall": 0.6666666666666666
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 6,
+          "recall": 0.75
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 10,
+          "recall": 1.0
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 3,
+          "recall": 0.75
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 2,
+          "recall": 0.4
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 8,
+          "recall": 0.8888888888888888
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 11,
+          "recall": 0.9166666666666666
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 52,
+          "recall": 0.8125
+        }
+      ]
+    },
+    "rules_w7_sensitivity": {
+      "full": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 2,
+          "recall": 0.2857142857142857
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 4,
+          "recall": 0.4
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 1,
+          "recall": 0.25
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 2,
+          "recall": 0.4
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 3,
+          "recall": 0.25
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 14,
+          "recall": 0.21875
+        }
+      ],
+      "core": [
+        {
+          "typology": "BIPARTITE",
+          "attempts": 7,
+          "caught": 2,
+          "recall": 0.2857142857142857
+        },
+        {
+          "typology": "CYCLE",
+          "attempts": 9,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-IN",
+          "attempts": 8,
+          "caught": 0,
+          "recall": 0.0
+        },
+        {
+          "typology": "FAN-OUT",
+          "attempts": 10,
+          "caught": 4,
+          "recall": 0.4
+        },
+        {
+          "typology": "GATHER-SCATTER",
+          "attempts": 4,
+          "caught": 1,
+          "recall": 0.25
+        },
+        {
+          "typology": "RANDOM",
+          "attempts": 5,
+          "caught": 2,
+          "recall": 0.4
+        },
+        {
+          "typology": "SCATTER-GATHER",
+          "attempts": 9,
+          "caught": 2,
+          "recall": 0.2222222222222222
+        },
+        {
+          "typology": "STACK",
+          "attempts": 12,
+          "caught": 3,
+          "recall": 0.25
+        },
+        {
+          "typology": "ALL",
+          "attempts": 64,
+          "caught": 14,
+          "recall": 0.21875
+        }
+      ]
+    }
+  },
+  "txn_level": {
+    "heading": "not directly comparable to Altman et al. 2023 (day-boundary split)",
+    "model_b_threshold": 0.6841014224832227,
+    "model_b": {
+      "full": {
+        "precision": 0.6161790017211703,
+        "recall": 0.34555984555984554,
+        "f1": 0.442795299938157
+      },
+      "core": {
+        "precision": 0.6161790017211703,
+        "recall": 0.34555984555984554,
+        "f1": 0.442795299938157
+      }
+    },
+    "rules": {
+      "full": {
+        "precision": 0.008347440312883078,
+        "recall": 0.13803088803088803,
+        "f1": 0.015742830406781528
+      },
+      "core": {
+        "precision": 0.008347440312883078,
+        "recall": 0.13803088803088803,
+        "f1": 0.015742830406781528
+      },
+      "note": "flagged = evidence transactions of kept B=5 alerts (core: alerts dated in core)"
+    }
+  },
+  "tail": {
+    "tail_days": [],
+    "laundering_tx_share": 0.0,
+    "laundering_tx": 1036,
+    "involved_acct_days_share": 0.0
+  },
+  "targets": {
+    "T1": {
+      "target": "model A recall >= rules recall + 10 pp",
+      "rules_recall": 0.05678022712090848,
+      "model_a_recall": 0.3152972611890448,
+      "gap_pp": 25.85170340681363,
+      "hit": true,
+      "framing": "model A uses windows up to 7 days; the rule library is restricted to the pre-registered W=3",
+      "core_gap_pp": 25.85170340681363
+    },
+    "T2": {
+      "target": "rules catch >= 60% of pattern attempts",
+      "attempt_recall": 0.171875,
+      "hit": false,
+      "core_attempt_recall": 0.171875
+    },
+    "T5": {
+      "target": "report only",
+      "model_b_f1": 0.442795299938157,
+      "core_f1": 0.442795299938157
+    }
+  }
+}
