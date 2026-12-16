@@ -75,8 +75,9 @@ def collect() -> dict:
         "t4_top5_tokens": ", ".join(r["token"] for r in dg["indian_alerts"]["top_tokens"][:5]),
     }
     for key in ("rules", "model_a"):
-        for r in ct["typology_recall"][key]["full"]:
-            m[f"typ_{r['typology'].lower().replace('-', '_')}_{key}"] = f"{r['caught']} / {r['attempts']}"
+        for view, sfx in (("full", ""), ("core", "_core")):
+            for r in ct["typology_recall"][key][view]:
+                m[f"typ_{r['typology'].lower().replace('-', '_')}_{key}{sfx}"] = f"{r['caught']} / {r['attempts']}"
     m["t2_val"] = pct(next(r["recall"] for r in rv["typology_recall"] if r["typology"] == "ALL"))
     m["sens_core_model_a"] = pct(ct["sensitivity_w7"]["model_a"]["core"]["recall"])
     m["ph_inactive_share"] = pct(ph["preregistered_rules_alerts_on_inactive_days"] / ct["realised_volume_b5"]["rules"]["full"])
@@ -85,7 +86,14 @@ def collect() -> dict:
         m[f"t3_{v}"] = pct(next(r["recall"] for r in rows if r["variant"] == v))
     for r in ct["budget_curve"]:
         b = f"{r['budget']:g}"
-        m[f"b{b}_rules"], m[f"b{b}_model_a"] = pct(r["rules"]["full"]["recall"]), pct(r["model_a"]["full"]["recall"])
+        for view, sfx in (("full", ""), ("core", "_core")):
+            m[f"b{b}_rules{sfx}"] = pct(r["rules"][view]["recall"])
+            m[f"b{b}_model_a{sfx}"] = pct(r["model_a"][view]["recall"])
+        m[f"b{b}_per1k"] = f"{r['rules']['full']['alerts_per_1k']:.2f}"
+    m["b5_prec_rules"], m["b5_prec_model_a"] = pct(b5["rules"]["full"]["precision"]), pct(b5["model_a"]["full"]["precision"])
+    m["b5_prec_rules_core"] = pct(b5["rules"]["core"]["precision"])
+    m["b5_prec_model_a_core"] = pct(b5["model_a"]["core"]["precision"])
+    m["sens_val_rules"] = pct(_j("compare_val_dryrun.json")["sensitivity_w7"]["rules"]["full"]["recall"])
     w = (sv.w_jw == sel["w_jw"]) & (sv.w_ts == sel["w_ts"]) & (sv.w_ph == sel["w_ph"])
     m["cliff_080"] = pct(sv[w & (sv.threshold.round(2) == 0.80)].alert_rate.iloc[0])
     m["val_alert_sel"] = pct(sel["val_indian_alert_rate"], 2)

@@ -62,7 +62,7 @@ The internal build plan listed some unit tests that disagreed with `PREREGISTRAT
 | Category | All variants | Real aliases ("original") |
 |---|---|---|
 | Hit | 26.2% | 35.1% |
-| Different name: every term < 0.80 against every other name of the entity | 30.1% | 21.5% |
+| Different name: every term < 0.80 against every other name of the entity | 30.0% | 21.5% |
 | Token subset: one name's tokens contain the other's (token-set = 1.0), yet the blend misses | 3.8% | 5.2% |
 | One term ≥ 0.90 (token-set < 1.0), yet the blend misses | 18.5% | 22.0% |
 | Partial: the rest | 21.4% | 16.2% |

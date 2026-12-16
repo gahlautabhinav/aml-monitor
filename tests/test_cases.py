@@ -40,6 +40,7 @@ def test_illegal_transition(conn):
 
 def test_every_transition_audited(conn):
     cid = cases.case_id(conn, "1:A")
+    cases.save_narrative(conn, cid, "draft", "template", "ana")
     for to in ("in_review", "open", "in_review", "rejected"):
         cases.transition(conn, cid, to, "ana", note="checked")
     rows = conn.execute("SELECT action, before, after, actor FROM audit_log WHERE case_id = ? AND action = 'transition'"
@@ -58,3 +59,29 @@ def test_narrative_saved_and_audited(conn):
     assert conn.execute("SELECT COUNT(*) FROM audit_log WHERE action = 'narrative_saved'").fetchone()[0] == 2
     with pytest.raises(sqlite3.IntegrityError):
         cases.save_narrative(conn, cid, "x", "llm", "ana")    # no LLM path in v1
+
+
+def test_decision_needs_saved_narrative_and_records_it(conn):
+    cid = cases.case_id(conn, "1:A")
+    cases.transition(conn, cid, "in_review", "ana")
+    with pytest.raises(ValueError):
+        cases.transition(conn, cid, "approved", "ana")
+    nid = cases.save_narrative(conn, cid, "final text", "analyst_edit", "ana")
+    cases.transition(conn, cid, "approved", "ana")
+    got = conn.execute("SELECT after FROM audit_log WHERE action = 'decision_narrative'").fetchone()[0]
+    assert got == str(nid)
+
+
+def test_narratives_append_only_and_actor_required(conn):
+    cid = cases.case_id(conn, "2:B")
+    cases.save_narrative(conn, cid, "x", "template", "ana")
+    with pytest.raises(sqlite3.DatabaseError):
+        conn.execute("UPDATE narratives SET text = 'y'")
+    with pytest.raises(ValueError):
+        cases.save_narrative(conn, cid, "x", "template", " ")
+
+
+def test_new_alert_on_existing_case_is_audited(conn):
+    more = pd.DataFrame({"acct": ["1:A"], "day": ["2022-09-09"], "rules": [["R2"]], "evidence": [[9]]})
+    assert cases.create_from_alerts(conn, more) == 0
+    assert conn.execute("SELECT COUNT(*) FROM audit_log WHERE action = 'alert_attached'").fetchone()[0] == 4

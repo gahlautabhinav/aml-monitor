@@ -16,7 +16,7 @@ DuckDB was preferred to SQLite, which is weak at windowed SQL over 5M rows, and 
 
 - **Unit.** An alert is an (account, day), because that is what an analyst works on. It is a true positive if the account has a laundering transaction in the 3 days ending that day. Account recall is the share of laundering-involved accounts that get at least one true-positive alert. A transaction-level table (minority-class F1) is kept for comparison with the dataset paper, labelled not directly comparable because the split differs.
 - **Split.** Time-based on day boundaries: train Sep 1–6, validation Sep 7–8, test Sep 9–18. All tuning (rule thresholds, model configs, screening weights) uses validation. Each test split was read once, and the reads are logged.
-- **Tail.** Sep 11–18 is almost all laundering, a generator artefact. It stays in the headline numbers, so nothing is cherry-picked, and a Sep 9–10 "core" view is reported beside every test number.
+- **Tail.** Sep 11–18 is almost all laundering, a generator artefact. It stays in the headline numbers, so nothing is cherry-picked, and a Sep 9–10 "core" view is reported beside the headline test numbers.
 
 ## Alert budget and a fair baseline
 
