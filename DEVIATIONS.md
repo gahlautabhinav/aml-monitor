@@ -14,6 +14,13 @@ The internal build plan listed some unit tests that disagreed with `PREREGISTRAT
 - **Unique-name share of the synthetic Indian set.** The plan asked for ≥ 0.9. The pre-registered generator (§6: uniform draws with replacement from the in-repo lists, duplicates kept) draws from 223 token entries (220 distinct tokens) and gives 0.78 (7,819 unique of 10,000), so the test asserts > 0.5 and the share is reported, not used as a floor.
 - **Vocabulary wording.** Earlier text said "223-token vocabulary". The lists hold 223 entries and 220 distinct tokens, because 3 tokens are both a given name and a surname. Code and docs now say so. `results/screening_test.json` keeps the old wording, because it is the output of the single test run (run at fcc5876, committed in b7fbcad) and is not hand-edited.
 
+## Build-plan changes in the case workflow and reporting (no effect on results)
+
+- **`python -m aml.eval` collects; it does not recompute.** The plan had it re-run the whole pipeline from an empty `results/`. That would re-read the test splits, which are read once, and the P2 test step needs about 16 GB. It now builds `results/metrics.json` from the committed result files, and the README "Reproduce" section lists the step that produced each file. A test fails if any README number drifts from `results/`.
+- **The demo case queue uses validation-split alerts** from the tuned rules, not test-period alerts. The case workflow then never touches the test split.
+- **Narrative origins.** The plan allowed only `template`. An analyst's edit is now saved with origin `analyst_edit`, so a drafted text can be told apart from an edited one. There is still no LLM origin.
+- **`narrative.facts` takes the case's alert and evidence rows** rather than a DuckDB connection. The case store copies the evidence rows, so the app does not need the 650 MB database.
+
 ## Engineering exceptions (no effect on results)
 
 - **Memory.** Peak RSS goes above the 1 GB working rule. DuckDB's `memory_limit` caps only its buffer pool, so the extra is Python and LightGBM.

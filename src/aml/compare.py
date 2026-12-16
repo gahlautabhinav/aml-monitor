@@ -131,15 +131,20 @@ def plot_budget(rows: list, sens: dict, path, split_label: str) -> None:
         x = [r[key]["full"]["alerts_per_1k"] for r in rows]
         y = [r[key]["full"]["recall"] for r in rows]
         ax.plot(x, y, color=color, lw=2, marker="o", ms=6, label=name, zorder=3)
-        ax.annotate(name.split(" (")[0], (x[-1], y[-1]), textcoords="offset points", xytext=(6, 0),
-                    va="center", fontsize=8, color=INK)
-        if key == "rules":
-            for r, xi, yi in zip(rows, x, y):
-                ax.annotate(f"B={r['budget']:g}", (xi, yi), textcoords="offset points", xytext=(0, -13),
-                            ha="center", fontsize=7, color=INK2)
+        if all("core" in r[key] for r in rows):     # test-core view (Sep 9-10), hollow markers, same colour
+            ax.plot([r[key]["core"]["alerts_per_1k"] for r in rows], [r[key]["core"]["recall"] for r in rows],
+                    color=color, lw=1, ls="--", marker="o", ms=6, mfc="white", zorder=2,
+                    label=f"{name.split(' (')[0]}, core days only")
+        if key == "model_a":                         # budget labels beside the upper curve, so none is clipped
+            for i, (r, xi, yi) in enumerate(zip(rows, x, y)):
+                last = i == len(rows) - 1
+                ax.annotate(f"B={r['budget']:g}", (xi, yi), textcoords="offset points",
+                            xytext=(-8, 0) if last else (7, -9), ha="right" if last else "left",
+                            va="center", fontsize=7, color=INK2)
     sx, sy = sens["rules"]["full"]["alerts_per_1k"], sens["rules"]["full"]["recall"]
     ax.plot([sx], [sy], "D", color=INK2, ms=6, zorder=4, label="Rules, 7-day window (sensitivity, B = 5)")
     ax.set_xscale("log")
+    ax.set_ylim(bottom=0)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
@@ -153,9 +158,10 @@ def plot_budget(rows: list, sens: dict, path, split_label: str) -> None:
     ax.legend(frameon=False, fontsize=8, loc="upper left")
     ax.set_title(f"{split_label.capitalize()} split: recall at equal alert volume", loc="left", fontsize=11,
                  color=INK)
-    fig.text(0.01, 0.01, f"Synthetic data (IBM AMLworld HI-Small), {split_label} split. "
-             "Thresholds and models frozen on validation.", fontsize=7, color=INK2)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.text(0.01, 0.01, f"Synthetic data (IBM AMLworld HI-Small), {split_label} split. Thresholds and models frozen "
+             "on validation.\nDashed, hollow: core days only (Sep 9-10). B = alert budget per 1,000 active "
+             "account-days.", fontsize=7, color=INK2)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)

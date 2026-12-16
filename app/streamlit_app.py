@@ -63,9 +63,9 @@ if page == "Queue":
     st.header("Alert queue")
     state = st.selectbox("State", ["open", "in_review", "approved", "rejected"])
     df = q("SELECT c.case_id, c.acct, c.state, c.opened_at, COUNT(a.day) AS alert_days, "
-           "GROUP_CONCAT(a.rules, ' ') AS rules FROM cases c JOIN case_alerts a USING (case_id) "
+           "GROUP_CONCAT(a.rules, '|') AS rules FROM cases c JOIN case_alerts a USING (case_id) "
            "WHERE c.state = ? GROUP BY c.case_id ORDER BY c.case_id", [state])
-    df["rules"] = df["rules"].map(lambda s: ", ".join(sorted({r for part in s.split(" ") for r in json.loads(part)})))
+    df["rules"] = df["rules"].map(lambda s: ", ".join(sorted({r for part in s.split("|") for r in json.loads(part)})))
     st.caption(f"{len(df):,} case(s)")
     st.dataframe(df, hide_index=True, use_container_width=True)
 
@@ -85,7 +85,7 @@ elif page == "Case detail":
         st.subheader("Rules fired")
         st.dataframe(al.assign(rules=al["rules"].map(", ".join))[["day", "rules"]], hide_index=True)
         st.subheader("Evidence")
-        st.dataframe(ev, hide_index=True, use_container_width=True)
+        st.dataframe(ev.round({"usd": 2}), hide_index=True, use_container_width=True)
     with right:
         if len(ev):
             st.pyplot(ego_graph(acct, ev))
@@ -105,10 +105,10 @@ elif page == "Case detail":
         if b2.button("Start review", disabled=state != "open" or not actor.strip()):
             cases.transition(conn, cid, "in_review", actor, note)
             st.rerun()
-        if b3.button("Approve", disabled=state != "in_review" or not actor.strip()):
+        if b3.button("Approve (escalate)", disabled=state != "in_review" or not actor.strip()):
             cases.transition(conn, cid, "approved", actor, note)
             st.rerun()
-        if b4.button("Reject", disabled=state != "in_review" or not actor.strip()):
+        if b4.button("Reject (false positive)", disabled=state != "in_review" or not actor.strip()):
             cases.transition(conn, cid, "rejected", actor, note)
             st.rerun()
     except ValueError as e:

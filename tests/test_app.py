@@ -11,8 +11,8 @@ APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
 def _store(tmp_path):
     path = tmp_path / "c.sqlite"
     c = cases.init(path)
-    cases.create_from_alerts(c, pd.DataFrame({"acct": ["1:A"], "day": ["2022-09-07"], "rules": [["R1"]],
-                                              "evidence": [[1, 2]]}))
+    cases.create_from_alerts(c, pd.DataFrame({"acct": ["1:A", "1:A"], "day": ["2022-09-07", "2022-09-08"],
+                                              "rules": [["R1"], ["R1", "R3"]], "evidence": [[1, 2], [2]]}))
     c.executemany("INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?, ?)",
                   [(1, "2022-09-07 09:00", "1:A", "2:B", 9500.0, "US Dollar", "Cash"),
                    (2, "2022-09-07 10:00", "1:A", "3:C", 9400.0, "US Dollar", "Cash")])

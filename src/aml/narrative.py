@@ -8,7 +8,7 @@ RULE_WORDS = {"R1": "structuring (several payments just under the reporting amou
               "R2": "rapid movement (funds received and sent on quickly)",
               "R3": "fan-in (many senders to one account)", "R4": "fan-out (one account to many receivers)",
               "R5": "high-risk currency or corridor", "R6": "round-tripping (funds return through a cycle)",
-              "R7": "bipartite layering (a group of senders paying a shared group of receivers)"}
+              "R7": "bipartite burst (other senders paying two or more of the same receivers)"}
 
 
 def facts(acct: str, alerts: pd.DataFrame, evidence: pd.DataFrame) -> dict:

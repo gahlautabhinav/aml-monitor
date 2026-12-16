@@ -20,3 +20,9 @@ docs/specs/
 graphify-out/
 .codegraph/
 /kaggle_out/
+
+# secrets and OS junk (defensive)
+.env
+.env.*
+kaggle.json
+.DS_Store
