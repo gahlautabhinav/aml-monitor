@@ -11,8 +11,8 @@ None so far. Pre-registered targets are judged only from the single test run (`r
 The internal build plan listed some unit tests that disagreed with `PREREGISTRATION.md` or with the pinned generator. The tests follow the pre-registration:
 
 - **`test_empty_after_normalize_no_hits`** screens `["Mr.", "-", ""]`, not `["Mr.", "-", "bin"]`. Under §6 a connector is dropped only when at least 2 other tokens remain, so a lone "bin" normalises to "bin" and is not empty.
-- **Unique-name share of the synthetic Indian set.** The plan asked for ≥ 0.9. The pre-registered generator (§6: uniform draws with replacement from 223 token entries, 220 distinct tokens, duplicates kept) gives 0.78 (7,819 unique of 10,000), so the test asserts > 0.5 and the share is reported, not used as a floor.
-- **Vocabulary wording.** Earlier text said "223-token vocabulary". The lists hold 223 entries and 220 distinct tokens, because 3 tokens are both a given name and a surname. Code and docs now say so. `results/screening_test.json` keeps the old wording, because it is the output of the single test run at b7fbcad and is not hand-edited.
+- **Unique-name share of the synthetic Indian set.** The plan asked for ≥ 0.9. The pre-registered generator (§6: uniform draws with replacement from the in-repo lists, duplicates kept) draws from 223 token entries (220 distinct tokens) and gives 0.78 (7,819 unique of 10,000), so the test asserts > 0.5 and the share is reported, not used as a floor.
+- **Vocabulary wording.** Earlier text said "223-token vocabulary". The lists hold 223 entries and 220 distinct tokens, because 3 tokens are both a given name and a surname. Code and docs now say so. `results/screening_test.json` keeps the old wording, because it is the output of the single test run (run at fcc5876, committed in b7fbcad) and is not hand-edited.
 
 ## Engineering exceptions (no effect on results)
 
@@ -56,10 +56,12 @@ The internal build plan listed some unit tests that disagreed with `PREREGISTRAT
 |---|---|---|
 | Hit | 26.2% | 35.1% |
 | Different name: every term < 0.80 against every other name of the entity | 30.1% | 21.5% |
-| Near-identical: some term ≥ 0.90, yet the blend misses | 22.3% | 27.2% |
+| Token subset: one name's tokens contain the other's (token-set = 1.0), yet the blend misses | 3.8% | 5.2% |
+| One term ≥ 0.90 (token-set < 1.0), yet the blend misses | 18.5% | 22.0% |
 | Partial: the rest | 21.4% | 16.2% |
 | Unwinnable: empty query or no other name | 0.02% | 0.04% |
 
-- "Near-identical" counts any one term ≥ 0.90, Jaro-Winkler included, although its selected weight is 0.
-- **Indian-name alerts** concentrate on a few tokens: 41 of 5,000 validation names alert, and the tokens "ahmed" (11), "hussain" (8), "muhammad" (6) and "khan" (4) lead. One name can hold several of them.
+- "One term ≥ 0.90" counts Jaro-Winkler too, although its selected weight is 0. Typical entity cases are near-spellings and partial overlaps, e.g. "tunisian combat group" vs "tunisian combatant group" (blend 0.76) and "tropic tours gmbh" vs "tropicana tours gmbh" (0.75). With no character-level term in the selected blend, these fall under 0.81.
+- Token subsets (e.g. a short name contained in a longer alias) score exactly 0.80 when NYSIIS overlap is 0.5, one grid step under the selected threshold; they are 3.8 pp of all queries.
+- **Indian-name alerts** concentrate on a few tokens: 41 of 5,000 validation names alert, and the tokens "ahmed" (11 of 102 names), "hussain" (8 of 60), "abdul" (6 of 40), "muhammad" (6 of 54) and "khan" (4 of 57) lead. 28 of the 41 alerted names hold one of these five tokens; one name can hold several.
 - **Overlap:** 22.9% of the Indian test names (1,147 of 5,000) also occur in the validation half; the test half holds 4,381 distinct names. T4 is therefore partly in-sample for the threshold choice.

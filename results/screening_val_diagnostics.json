@@ -13,42 +13,44 @@
     "all": {
       "different": 0.3005,
       "hit": 0.2621,
-      "near_identical": 0.2229,
       "partial": 0.2143,
+      "one_term_ge_0.90": 0.1852,
+      "token_subset": 0.0377,
       "unwinnable": 0.0002
     },
     "original_only": {
       "hit": 0.3508,
-      "near_identical": 0.2717,
+      "one_term_ge_0.90": 0.2199,
       "different": 0.2153,
       "partial": 0.1618,
+      "token_subset": 0.0518,
       "unwinnable": 0.0004
     },
-    "near_identical_examples_entities": [
+    "one_term_ge_0.90_examples_entities": [
       {
         "query": "tropic tours gmbh",
         "closest_same_entity_name": "tropicana tours gmbh",
-        "blend": 0.751351351
+        "blend_with_that_name": 0.751351351
       },
       {
         "query": "gama a islamiyya",
         "closest_same_entity_name": "egyptian gama at islamiyya",
-        "blend": 0.72
-      },
-      {
-        "query": "hizballah",
-        "closest_same_entity_name": "lebanese hizballah",
-        "blend": 0.8
-      },
-      {
-        "query": "kahane chai",
-        "closest_same_entity_name": "kahane",
-        "blend": 0.8
+        "blend_with_that_name": 0.72
       },
       {
         "query": "palestine islamic jihad shaqaqi faction",
         "closest_same_entity_name": "islamic jihad in palestine",
-        "blend": 0.763265306
+        "blend_with_that_name": 0.763265306
+      },
+      {
+        "query": "revolutionary people s struggle",
+        "closest_same_entity_name": "revolutionary popular struggle",
+        "blend_with_that_name": 0.691147541
+      },
+      {
+        "query": "tunisian combat group",
+        "closest_same_entity_name": "tunisian combatant group",
+        "blend_with_that_name": 0.76
       }
     ]
   },
@@ -69,6 +71,12 @@
         "alert_rate": 0.1333
       },
       {
+        "token": "abdul",
+        "names": 40,
+        "alerts": 6,
+        "alert_rate": 0.15
+      },
+      {
         "token": "muhammad",
         "names": 54,
         "alerts": 6,
@@ -79,6 +87,12 @@
         "names": 57,
         "alerts": 4,
         "alert_rate": 0.0702
+      },
+      {
+        "token": "mohammed",
+        "names": 42,
+        "alerts": 3,
+        "alert_rate": 0.0714
       },
       {
         "token": "a",
@@ -93,30 +107,19 @@
         "alert_rate": 0.0517
       },
       {
+        "token": "farhan",
+        "names": 48,
+        "alerts": 3,
+        "alert_rate": 0.0625
+      },
+      {
         "token": "sidhu",
         "names": 50,
         "alerts": 2,
         "alert_rate": 0.04
-      },
-      {
-        "token": "rahman",
-        "names": 58,
-        "alerts": 2,
-        "alert_rate": 0.0345
-      },
-      {
-        "token": "ansari",
-        "names": 70,
-        "alerts": 2,
-        "alert_rate": 0.0286
-      },
-      {
-        "token": "nair",
-        "names": 67,
-        "alerts": 2,
-        "alert_rate": 0.0299
       }
-    ]
+    ],
+    "alerted_names_with_a_top5_token": 28
   },
   "indian_test_overlap": {
     "test_names": 5000,
