@@ -37,3 +37,11 @@ def test_per_day_counts_reports_shortfall():
     ma = compare.budget_alerts(sc, {D2: 5}, w=3)
     c = compare.per_day_counts(rules_alerts, ma, sc)[str(D2)]
     assert c == {"rules": 5, "model_a": 4, "model_a_candidates": 4}
+
+
+def test_posthoc_active_only_filters_inactive_days():
+    from aml import posthoc
+    hits = pd.DataFrame({"acct": ["A", "A", "B"], "day": [D1, D2, D1], "rule_id": "R3", "score": 5.0})
+    keys = pd.DataFrame({"acct": ["A", "B", "B"], "day": [D1, D1, D2]})
+    out = posthoc.active_only(hits, keys)
+    assert sorted(zip(out.acct, out.day)) == [("A", D1), ("B", D1)]
