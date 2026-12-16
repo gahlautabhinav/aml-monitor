@@ -15,7 +15,7 @@ def test_names_count_forms_and_split():
     assert all(len(set(x.split()[:2])) == 2 for x in full if len(x.split()) == 3)   # Given2 != Given
     val, test = names.split_indian(full)
     assert len(val) == len(test) == 5000 and val + test == full
-    # duplicates are kept by design (223-token vocabulary); report the unique share, not a floor
+    # duplicates are kept by design (223 entries, 220 distinct tokens); report the unique share, not a floor
     assert len(set(full)) / len(full) > 0.5
 
 

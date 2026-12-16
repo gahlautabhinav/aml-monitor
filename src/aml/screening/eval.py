@@ -200,7 +200,8 @@ def main(rerun: bool = False) -> dict:
     by_variant = _recall_rows(qt, hit, "variant")
     t3, t4 = float(hit.mean()), float(alerted.mean())
     out = {
-        "note": "list names are real public sanctions-list entries; Indian names are synthetic (223-token vocabulary)",
+        "note": "list names are real public sanctions-list entries; Indian names are synthetic "
+                "(223 entries, 220 distinct tokens)",
         "lists": {k: {"fetched_at": v["fetched_at"], "sha256": v["sha256"]} for k, v in manifest.items()},
         "names_indexed": len(scr.norm), "entities": int(ents.entity_id.nunique()),
         "selected": chosen,
@@ -225,7 +226,8 @@ def main(rerun: bool = False) -> dict:
                    "hit": t4 <= prereg.TARGETS["T4_indian_alert_rate"]},
         },
         "caveats": ["synthetic variants are not real-world misspellings",
-                    "synthetic names from a 223-token vocabulary; real-world false-positive rate not measured"],
+                    "synthetic names from a vocabulary of 223 entries (220 distinct tokens); "
+                    "real-world false-positive rate not measured"],
     }
     out_json.write_text(json.dumps(out, indent=2, default=str))
     return out

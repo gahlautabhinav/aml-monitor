@@ -6,6 +6,14 @@ This file records everything that departs from `PREREGISTRATION.md` (tag `prereg
 
 None so far. Pre-registered targets are judged only from the single test run (`results/test_runs.log`, run 1).
 
+## Plan-test changes (build plan only; the pre-registration is unchanged)
+
+The internal build plan listed some unit tests that disagreed with `PREREGISTRATION.md` or with the pinned generator. The tests follow the pre-registration:
+
+- **`test_empty_after_normalize_no_hits`** screens `["Mr.", "-", ""]`, not `["Mr.", "-", "bin"]`. Under §6 a connector is dropped only when at least 2 other tokens remain, so a lone "bin" normalises to "bin" and is not empty.
+- **Unique-name share of the synthetic Indian set.** The plan asked for ≥ 0.9. The pre-registered generator (§6: uniform draws with replacement from 223 token entries, 220 distinct tokens, duplicates kept) gives 0.78 (7,819 unique of 10,000), so the test asserts > 0.5 and the share is reported, not used as a floor.
+- **Vocabulary wording.** Earlier text said "223-token vocabulary". The lists hold 223 entries and 220 distinct tokens, because 3 tokens are both a given name and a surname. Code and docs now say so. `results/screening_test.json` keeps the old wording, because it is the output of the single test run at b7fbcad and is not hand-edited.
+
 ## Engineering exceptions (no effect on results)
 
 - **Memory.** Peak RSS goes above the 1 GB working rule. DuckDB's `memory_limit` caps only its buffer pool, so the extra is Python and LightGBM.

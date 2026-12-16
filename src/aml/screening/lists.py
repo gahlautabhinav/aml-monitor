@@ -44,7 +44,8 @@ def _un(list_dir: Path) -> list[dict]:
     root = ET.parse(list_dir / "consolidated.xml").getroot()
     rows = []
     for group, tag, kind in (("INDIVIDUALS", "INDIVIDUAL", "individual"), ("ENTITIES", "ENTITY", "entity")):
-        for node in root.find(group) or []:
+        grp = root.find(group)  # an Element with no children is falsy, so test for None explicitly
+        for node in ([] if grp is None else grp):
             eid = f"UN:{_clean(node.findtext('REFERENCE_NUMBER'))}"
             parts = [_clean(node.findtext(k)) for k in ("FIRST_NAME", "SECOND_NAME", "THIRD_NAME", "FOURTH_NAME")]
             primary = " ".join(p for p in parts if p)
